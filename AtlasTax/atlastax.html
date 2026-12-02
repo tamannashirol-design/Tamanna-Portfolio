@@ -267,6 +267,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
 .vbtn{position:absolute;bottom:14px;right:14px;z-index:8;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(20,20,20,.75);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;opacity:0;pointer-events:none;transition:opacity .15s}
 .vbtn:focus-visible{opacity:1;pointer-events:auto;outline:3px solid #fff;outline-offset:2px}
 .vbtn svg{width:16px;height:16px;fill:currentColor}
+.is-paused .vbtn{opacity:1;pointer-events:auto}
 
 /* TABLET + MOBILE */
 @media(max-width:900px){
@@ -309,6 +310,20 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   .decisions img{position:static!important;display:block!important;width:100%!important;max-width:100%!important;height:auto!important}
 }
 
+.vc{position:absolute;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:.75rem;padding:1.6rem 14px 14px 1rem;background:linear-gradient(0deg,rgba(20,20,20,.8),rgba(20,20,20,0));line-height:1;color:#fff}
+.vc-btn{min-width:52px;height:36px;padding:0 .8rem;border:1px solid rgba(255,255,255,.65);border-radius:18px;background:rgba(20,20,20,.6);color:#fff;font:600 .8rem 'DM Sans',sans-serif;cursor:pointer}
+.vc-btn:hover{background:rgba(20,20,20,.85)}
+.vc-pp{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(20,20,20,.75);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.vc-pp svg{width:16px;height:16px;fill:currentColor}
+.vc-btn:hover{background:rgba(20,20,20,.85)}
+.vc-t{font:500 .75rem 'DM Sans',sans-serif;font-variant-numeric:tabular-nums;min-width:2.8em;text-align:center}
+.vc-bar{flex:1;min-width:0;accent-color:#fff;cursor:pointer}
+@media(max-width:600px){.vc{gap:.5rem;padding:1rem 10px 10px .6rem}.vc-btn{min-width:44px;padding:0 .5rem}}
+
+.vc{opacity:0;pointer-events:none;transition:opacity .2s ease}
+.hv:hover .vc,.hv:focus-within .vc,.hv.is-paused .vc{opacity:1;pointer-events:auto}
+@media (hover:none){.vc{opacity:1;pointer-events:auto}}
+
 </style>
 </head>
 <body>
@@ -346,7 +361,15 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
 <section class="hero-video">
   <div class="wrap">
     <div class="hv rev">
-      <video src="AtlasTax-demo.mp4" aria-label="Screen recording of the full AtlasTax flow, from onboarding to forms" muted loop playsinline autoplay></video>    </div>
+      <video id="demoVid" data-custom src="AtlasTax-demo.mp4" aria-label="Screen recording of the full AtlasTax flow, from onboarding to forms" muted loop playsinline autoplay></video>
+      <div class="vc">
+        <span class="vc-t" id="vcCur">0:00</span>
+        <input type="range" class="vc-bar" id="vcBar" min="0" max="1000" value="0" step="1" aria-label="Video progress">
+        <span class="vc-t" id="vcDur">0:00</span>
+        <button type="button" class="vc-btn" id="vcSpeed" aria-label="Playback speed: 1x">1x</button>
+        <button type="button" class="vc-pp" id="vcPlay" aria-label="Pause video"></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -667,7 +690,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navMenu.classList.c
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll('video').forEach(function(v){
-    if(v.hasAttribute('controls'))return;
+    if(v.hasAttribute('controls')||v.hasAttribute('data-custom'))return;
     var name=v.getAttribute('aria-label')||'video';
     var host=v.parentElement;
     if(getComputedStyle(host).position==='static')host.style.position='relative';
@@ -679,6 +702,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navMenu.classList.c
       var playing=!v.paused;
       b.innerHTML=playing?PAUSE:PLAY;
       b.setAttribute('aria-label',(playing?'Pause: ':'Play: ')+name);
+      host.classList.toggle('is-paused',!playing && !!v.dataset.userPaused);
     }
     function toggle(){
       if(v.paused){
@@ -717,6 +741,43 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navMenu.classList.c
   }
 })();
 </script>
+
+<script>
+  (function(){
+    var v=document.getElementById('demoVid');if(!v)return;
+    var PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+    var PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
+    var play=document.getElementById('vcPlay'),bar=document.getElementById('vcBar'),
+        cur=document.getElementById('vcCur'),dur=document.getElementById('vcDur'),
+        spd=document.getElementById('vcSpeed');
+    var speeds=[1,1.5,2],si=0,drag=false;
+    function fmt(s){if(!isFinite(s))return'0:00';var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x}
+    function sync(){var p=v.paused;play.innerHTML=p?PLAY:PAUSE;play.setAttribute('aria-label',p?'Play video':'Pause video');v.parentElement.classList.toggle('is-paused',p)}    function toggle(){if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}else v.pause()}
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+    v.style.cursor='pointer';
+    play.addEventListener('click',function(e){e.stopPropagation();toggle()});
+    v.addEventListener('click',toggle);
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);
+    v.addEventListener('loadedmetadata',function(){dur.textContent=fmt(v.duration)});
+    if(v.readyState>=1)dur.textContent=fmt(v.duration);
+    v.addEventListener('timeupdate',function(){
+      if(!drag)bar.value=v.duration?v.currentTime/v.duration*1000:0;
+      cur.textContent=fmt(v.currentTime);
+    });
+    bar.addEventListener('pointerdown',function(){drag=true});
+    bar.addEventListener('pointerup',function(){drag=false});
+    bar.addEventListener('input',function(){if(v.duration)v.currentTime=bar.value/1000*v.duration});
+    bar.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){v.currentTime=Math.min(v.duration,v.currentTime+5);e.preventDefault()}
+      if(e.key==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-5);e.preventDefault()}
+    });
+    spd.addEventListener('click',function(){
+      si=(si+1)%speeds.length;v.playbackRate=speeds[si];
+      spd.textContent=speeds[si]+'x';spd.setAttribute('aria-label','Playback speed: '+speeds[si]+'x');
+    });
+    sync();
+  })();
+  </script>
 
 <!-- Visitor stats (GoatCounter: free, no cookies). Dashboard: https://tamannashirol.goatcounter.com -->
 <script data-goatcounter="https://tamannashirol.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
