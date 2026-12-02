@@ -197,6 +197,28 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;justify-content
 .rev{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
 .rev.in{opacity:1;transform:none}
 
+/* V1 TESTING CARD */
+.v1{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:3rem;margin-top:2.5rem}
+.v1-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:300;line-height:1.15;letter-spacing:-.02em;margin-bottom:.8rem}
+.v1-intro{font-size:1rem;color:var(--mid);line-height:1.8;max-width:34em}
+.v1-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem 4rem;margin-top:2.5rem}
+.v1-head{display:flex;align-items:baseline;gap:.8rem;margin-bottom:.5rem}
+.v1-n{font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--olive)}
+.v1-item h4{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;line-height:1.2}
+.v1-item p{font-size:.9375rem;color:var(--mid);line-height:1.7}
+.v1-grid > .v1-item{min-width:0;display:flex;flex-direction:column}
+.v1-pair{--g:1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);margin-top:auto;padding-top:1.25rem}
+.v1-pair figure{margin:0;min-width:0}
+.v1-pair .tag{margin-bottom:.6rem}
+.v1-pair img{display:block;width:100%;aspect-ratio:9/19.5;height:auto;object-fit:cover;border-radius:12px;border:1px solid var(--rule);background:#fff}
+.v1-pair figure.duo{grid-column:span 2}
+.duo-imgs{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+@media(max-width:900px){
+  .v1{padding:1.5rem}
+  .v1-grid{grid-template-columns:1fr;gap:2.5rem}
+  .v1-pair{--g:.5rem}
+}
+
 /* FOOTER */
 footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
 .f-name{font-family:'DM Sans',sans-serif;font-size:.75rem;color:rgba(255,255,255,.68);letter-spacing:.08em}
@@ -286,6 +308,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   .decisions .shot{width:100%!important;max-width:100%!important;aspect-ratio:auto!important}
   .decisions img{position:static!important;display:block!important;width:100%!important;max-width:100%!important;height:auto!important}
 }
+
 </style>
 </head>
 <body>
@@ -298,8 +321,8 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   <ul class="nav-menu" id="navMenu">
     <li><a href="../index.html#work">Work</a></li>
     <li><a href="../about.html">About</a></li>
-    <li><a href="/explorations.html">Explorations</a></li>
-    <li><a href="../artgallery/art.html">Art Gallery</a></li>
+    <li><a href="../explorations.html">Explorations</a></li>
+        <li><a href="../artgallery/art.html">Art Gallery</a></li>
   </ul>
 </nav>
 
@@ -314,7 +337,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
       <div class="hero-meta-item"><label>Role</label><span>Product Designer &middot; Built with Claude Code</span></div>
       <div class="hero-meta-item"><label>Timeline</label><span>Dec 2025 - present</span></div>
       <div class="hero-meta-item"><label>Tools</label><span>Figma &middot; Procreate &middot; Illustrator &middot; Claude Code</span></div>
-      <div class="hero-meta-item"><label>Status</label><span>Prototype &middot; Ongoing iteration</span></div>
+      <div class="hero-meta-item"><label>Status</label><span>Mobile v1 tested twice · Web-first rebuild in progress</span></div>
     </div>
   </div>
 </section>
@@ -323,16 +346,15 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
 <section class="hero-video">
   <div class="wrap">
     <div class="hv rev">
-      <video src="AtlasTax-demo.mp4"aria-label="Screen recording of the full AtlasTax flow, from onboarding to forms" muted loop playsinline autoplay></video>
-    </div>
+      <video src="AtlasTax-demo.mp4" aria-label="Screen recording of the full AtlasTax flow, from onboarding to forms" muted loop playsinline autoplay></video>    </div>
   </div>
 </section>
 
-<!-- 01 PROBLEM -->
+<!-- PROBLEM -->
 <section class="sec">
 <div class="wrap">
   <div class="rev">
-    <span class="lbl">01 &middot; Problem</span>
+    <span class="lbl">Problem</span>
     <h2 class="h2">Tax tools are built for U.S. residents, <em>not international students.</em></h2>
   </div>
   <div class="g2 rev mt2">
@@ -346,11 +368,11 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
 </div>
 </section>
 
-<!-- 02 RESEARCH -->
+<!-- RESEARCH -->
 <div class="sec-tinted">
 <div class="wrap">
   <div class="rev">
-    <span class="lbl">02 &middot; Research</span>
+    <span class="lbl">Research</span>
     <h2 class="h2">What the research revealed.</h2>
     <p class="body">Initial research involved 12 interviews with F-1 and OPT students.</p>
   </div>
@@ -379,11 +401,11 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
 </div>
 </div>
 
-<!-- 04 THE FLOW -->
+<!-- THE FLOW -->
 <div class="sec-dark flow-dark">
   <div class="wrap">
     <div class="rev">
-      <span class="lbl lbl-dark">03 &middot; The Flow</span>
+      <span class="lbl lbl-dark">The Flow</span>
       <h2 class="h2 h2-w">The flow, <em>start to finish.</em></h2>
       <p class="body body-w">The key moments from opening the app to closing it.</p>
     </div>
@@ -417,11 +439,11 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   </div>
 </div>
 </div>
-<!-- 05 DECISIONS -->
+<!-- DECISIONS -->
 <section class="sec" id="decisions">
   <div class="wrap">
   <div class="rev">
-    <span class="lbl">04 &middot; Decisions</span>
+    <span class="lbl">Decisions</span>
     <h2 class="h2">Design decisions <em>behind the flow.</em></h2>
   </div>
   <div class="decisions rev">
@@ -442,27 +464,80 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
     </div>
     <div>
       <div class="shot" style="--ar:4/3" data-label="Travel dates"><img src="decision-travel.webp" alt="Upload screen where the app reads travel dates from an I-94" loading="lazy" decoding="async" onerror="this.remove()"></div>
-      <h3>Ask for a few more document, type less</h3>
+      <h3>Ask for a few more documents to autofill</h3>
       <p>We don&rsquo;t strictly need every document, but each one means less typing and fewer mistakes. E.g: for travel dates, you upload your I-94 instead of hunting down every trip.</p>
     </div>
   </div>
 </div>
 </section>
 
-<!-- 05 WHAT FAILED & TRADEOFFS -->
+<!-- WHAT FAILED & TRADEOFFS -->
 <div class="sec-tinted">
   <div class="wrap">
     <div class="rev">
-      <span class="lbl">05 &middot; What Failed &amp; Tradeoffs</span>
+      <span class="lbl">What Failed &amp; Tradeoffs</span>
       <h2 class="h2">What I got wrong, <em>and what I chose not to build.</em></h2>
+    </div>
+
+
+    <div class="v1 rev">
+      <h3 class="v1-title">Version 1 testing found 4 broken flows.</h3>
+      <p class="v1-intro">I ran 3 think-aloud tests on the mobile prototype. Here&rsquo;s what broke and what I changed.</p>    
+      <div class="v1-grid">
+        <div class="v1-item">
+          <div class="v1-head"><span class="v1-n">01</span><h4>Added a heads-up before new questions</h4></div>
+          <p>Picking scholarship, on-campus job, or freelance jumped to a new question with no warning. Users thought it was a bug.</p>
+          <div class="v1-pair">
+            <figure class="duo">
+              <span class="tag tag-b">Before</span>
+              <div class="duo-imgs">
+                <img src="c1-before-a.webp" alt="Finance screen" onerror="this.remove()">
+                <img src="c1-before-b.webp" alt="Scholarship screen after the jump" onerror="this.remove()">
+              </div>
+            </figure>
+            <figure><span class="tag tag-a">After</span><img src="ScholarshipPopup.webp" alt="Heads-up popup before the follow-up question" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+          </div>
+        </div>
+    
+        <div class="v1-item">
+          <div class="v1-head"><span class="v1-n">02</span><h4>Explained why each question is asked</h4></div>
+          <p>Users didn&rsquo;t know what some questions meant or why they were asked.</p>
+          <div class="v1-pair">
+            <figure><span class="tag tag-b">Before</span><img src="c2-before.webp" alt="SSN or ITIN question with no explanation" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+            <figure><span class="tag tag-a">After</span><img src="c2-after.webp" alt="SSN or ITIN question with a one-line reason and source link" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+          </div>
+        </div>
+    
+        <div class="v1-item">
+          <div class="v1-head"><span class="v1-n">03</span><h4>Showed every document up front</h4></div>
+          <p>Each upload stayed locked until the last was done, with tiny tap targets. Now every document shows up front, with big tap targets.</p>          <div class="v1-pair">
+            <figure><span class="tag tag-b">Before</span> <img src="c3-before.webp" alt="Locked upload sections with small tap targets" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+            <figure><span class="tag tag-a">After</span><img src="c3-after.webp" alt="Every document shown up front as large cards, with Added labels" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+           </div>
+        </div>
+    
+        <div class="v1-item">
+          <div class="v1-head"><span class="v1-n">04</span><h4>Added a clear file action</h4></div>
+          <p>The flow ended at document upload, so users had no way to actually file.</p>
+          <div class="v1-pair">
+            <figure><span class="tag tag-b">Before</span><img src="DocumentUploaded.webp" alt="Flow ending at document upload" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+            <figure class="duo">
+              <span class="tag tag-a">After</span>
+              <div class="duo-imgs">
+                <img src="c4-after.webp" alt="File 2025 button and Download Checklist PDF link" onerror="this.remove()">
+                                <img src="Document_Upload_7.webp" alt="Submit or review your tax forms" onerror="this.remove()">
+              </div>
+            </figure>
+                    </div>
+        </div>
+      </div>
     </div>
   
     <!-- failure 1 -->
     <div class="fx rev">
       <div>
-        <span class="tag tag-b">What failed &middot; 1</span>
         <h3>I designed it mobile first, then rebuilt it web first.</h3>
-        <p>After watching how people file, I saw that filing means uploading sensitive documents and checking numbers line by line, and people do that kind of work on a laptop. So the main experience is now web, and the mobile version is still there.</p>
+        <p>After watching how people file, I saw that filing means uploading sensitive documents and checking numbers line by line, and people do that kind of work on a laptop. So the main experience is now web, and the mobile version is still there. </p>
       </div>
       <div class="devices">
         <figure class="dev dev-phone">
@@ -479,7 +554,6 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
     <!-- failure 2 -->
     <div class="fx fx-split rev">
       <div>
-        <span class="tag tag-b">What failed &middot; 2</span>
         <h3>Testers didn&rsquo;t care about Deadlines and Recent News.</h3>
         <p>So I cut them. Everything left on the screen is there to get the return filed.</p>
       </div>
@@ -491,7 +565,6 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
       <!-- failure 3 -->
   <div class="fx fx-split rev">
     <div>
-      <span class="tag tag-b">What failed &middot; 3</span>
       <h3>Poor craft as I skipped the design system.</h3>
       <p>Without shared colors, type and components, every screen was designed from scratch and none of them quite matched. I built the system first, then rebuilt the screens on top of it.</p>
     </div>
@@ -511,12 +584,12 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   </div>
   </div>
 
-<!-- 07 HOW I BUILT IT -->
+<!-- HOW I BUILT IT -->
 <section class="sec">
 <div class="wrap">
   <div class="g2 rev">
     <div>
-      <span class="lbl">06 &middot; How I Built It</span>
+      <span class="lbl">How I Built It</span>
       <h2 class="h2">Designed first, <em>then built with Claude Code.</em></h2>
     </div>
     <div>
@@ -527,13 +600,14 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
 </div>
 </section>
 
-<!-- 08 IMPACT -->
+<!-- IMPACT -->
 <div class="sec-dark">
   <div class="wrap">
     <div class="rev">
-      <span class="lbl lbl-dark">07 &middot; Impact</span>
-      <h2 class="h2 h2-w">The results,<em> so far.</em></h2>
-    </div>
+      <span class="lbl lbl-dark">Impact</span>
+      <h2 class="h2 h2-w">The results, <em>mobile prototype.</em></h2>
+      
+        </div>
 
     <div class="data-row rev">
       <div class="data-card"><span class="data-n">14 of 15</span><span class="data-l">testers said it reduced their anxiety about filing</span></div>
@@ -542,8 +616,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
       <div class="data-card"><span class="data-n">14 of 15</span><span class="data-l">would use it during tax season</span></div>
     </div>
 
-    <p class="note-w rev">These numbers are from the second round of usability testing. 15 F-1 students tested the prototype on their own and answered a survey. Testing was unmoderated, so these are what testers reported, not what I observed. Next: test beta at NYU in the January to April 2027 tax season.</p>
-    <div class="pitch-block rev">
+    <p class="note-w rev">These numbers are from the second round of usability testing of the mobile prototype. 15 F-1 students tested it on their own and answered a survey. Testing was unmoderated, so these are what testers reported, not what I observed. I've since rebuilt it web-first, and that version is untested. Next: test beta at NYU in the January to April 2027 tax season.</p>     <div class="pitch-block rev">
       <div class="pitch-n">
         2nd Place, San Francisco State University Lam Family College of Business Product Pitch Competition
         <span>AtlasTax went from an initial UX prototype to a pitch-ready product strategy in 3 weeks. Pitching the product to business judges forced me to defend my design decisions through the lens of market viability, user trust, and business risk. I was also invited as guest speaker at the Epsilon Pi Tau inauguration at SFSU.</span>
