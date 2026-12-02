@@ -167,6 +167,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;justify-content
 .data-card{padding:2.5rem 2rem;text-align:center;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.04)}
 .data-n{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:300;color:#fff;display:block;line-height:1}
 .data-l{font-size:.875rem;color:rgba(255,255,255,.62);margin-top:.4rem;display:block;line-height:1.5}
+.data-row.two{grid-template-columns:repeat(2,1fr)}
 
 /* RESEARCH METHOD */
 .method-bar{display:flex;gap:0;margin-top:2rem;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
@@ -623,6 +624,16 @@ img,video{max-width:100%}
   .n-figma{grid-template-columns:300px minmax(0,1fr)}
   .n-prompt{grid-template-columns:minmax(0,1fr) 300px}
 }
+
+.n-fh{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:300;color:#fff;margin-top:4rem}
+.data-n.n-sm{font-size:1.6rem}
+.n-list{list-style:none;margin-top:.4rem;display:grid;gap:.6rem}
+.n-list li{position:relative;padding-left:1.1rem;font-size:.9375rem;color:var(--mid);line-height:1.6}
+.n-list li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--olive)}
+
+.data-card.n-txt{text-align:left;padding:2rem}
+.n-ct{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:400;line-height:1.25;color:#fff;margin:0 0 .6rem}
+.data-card.n-txt .data-l{font-size:.9375rem;line-height:1.7;color:rgba(255,255,255,.75);margin:0}
 </style>
 </head>
 <body>
@@ -671,7 +682,7 @@ img,video{max-width:100%}
   <div class="wrap n-scope">
     <span class="lbl">The problem</span>
     <h2 class="h2">The Gardens aren&rsquo;t boring. <em>They&rsquo;re invisible to Gen Z.</em></h2>
-    <p class="body">They have no digital footprint in the one place this age group actually looks. I interviewed 5 staff and leaders, then 6 people aged 18&ndash;25: 4 who had never visited and 2 who had.</p>
+    <p class="body">They have no digital footprint in the one place this age group actually looks. I interviewed 5 staff and leaders, then 6 people aged 18&ndash;25: 4 who had never visited, 1 regular and 1 had visited without realizing it was YBG.</p>
     <div class="g2 top mt3">
       <div class="q" style="margin:0"><p>&ldquo;That&rsquo;s the one group we&rsquo;ve never figured out the magic pill for, at seven different parks and recreation departments, seven different cities.&rdquo;</p><cite>Executive Director, YBG</cite></div>
       <div class="q" style="margin:0"><p>&ldquo;I don&rsquo;t think people are going on our website to look things up. People go on social media to look things up.&rdquo;</p><cite>Special Projects Manager, YBG</cite></div>
@@ -797,6 +808,50 @@ img,video{max-width:100%}
   </div>
 </div>
 
+
+<!-- RESULTS -->
+<div class="sec-dark">
+  <div class="wrap">
+    <span class="lbl lbl-dark">Results</span>
+    <h2 class="h2 h2-w">84.8% task success <em>on the hi-fi build.</em></h2>
+    <p class="body body-w">Six participants completed five core tasks, measured on success, time and errors. I also ran an A/B test on the RSVP confirm gesture and a short SUS survey.</p>
+
+    <div class="data-row">
+      <div class="data-card"><span class="data-n">84.8%</span><span class="data-l">Overall task success</span></div>
+      <div class="data-card"><span class="data-n">5.45</span><span class="data-l">Average ease rating (of 7)</span></div>
+      <div class="data-card"><span class="data-n">0.70</span><span class="data-l">Average errors per task</span></div>
+    </div>
+
+    <div tabindex="0" role="region" aria-label="Scrollable table" style="overflow-x:auto;margin-top:2.5rem">
+      <table class="metrics">
+        <thead><tr><th>Task</th><th>Success</th><th>Avg. time</th><th>Avg. errors</th><th>Ease (1&ndash;7)</th></tr></thead>
+        <tbody>
+          <tr><td>Onboarding / download</td><td>83.3%</td><td>32.5s</td><td>0.67</td><td>5.58</td></tr>
+          <tr><td>RSVP to an event</td><td>91.7%</td><td>31.7s</td><td>0.17</td><td>5.83</td></tr>
+          <tr class="strong"><td>Discover via explore feed</td><td>100%</td><td>35s</td><td>0</td><td>6.0</td></tr>
+          <tr class="flag"><td>Earn a badge</td><td>53.3%</td><td>76.7s</td><td>1.83</td><td>4.67</td></tr>
+          <tr><td>Explore the map</td><td>95.8%</td><td>100s</td><td>0.83</td><td>5.17</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="body body-w mt2">The explore feed had zero errors. Earning a badge was the weakest task on every measure, which is why I rebuilt it.</p>
+
+    <div class="mt4">
+      <span class="lbl lbl-dark">Discovery &amp; retention</span>
+      <h2 class="h2 h2-w">How they find us, <em>and what brings them back.</em></h2>
+    </div>
+    <div class="data-row two">      <div class="data-card n-txt">
+        <h4 class="n-ct">Discovery</h4>
+        <span class="data-l">Every non-visitor I interviewed named TikTok as their default source. So the app finds them through creator posts and ads, with a QR scan at the Gardens and a website banner alongside.</span>
+      </div>
+      <div class="data-card n-txt">
+        <h4 class="n-ct">Coming back</h4>
+        <span class="data-l">Asked what would make them reopen the app, 3 of 6 said events and 2 of 6 said badges and rewards.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- DECISIONS -->
 <section class="sec">
   <div class="wrap n-scope">
@@ -829,6 +884,44 @@ img,video{max-width:100%}
     </div>
   </div>
 </div>
+
+<!-- HANDOFF -->
+<section class="sec">
+  <div class="wrap n-scope">
+    <span class="lbl">Handoff</span>
+    <h2 class="h2">I built the MVP, <em>and YBG&rsquo;s IT team is taking it to launch.</em></h2>
+    <p class="body">Before handoff, I presented the design to YBG&rsquo;s executive director, then delivered specifications and documentation to their IT team.</p>
+
+    <div class="n-dec c3">
+      <div class="n-dcard"><em class="n-k k-cut">Shipped by me</em>
+        <ul class="n-list">
+          <li>4 core features, researched, designed and built into a working MVP</li>
+          <li>Two rounds of usability testing</li>
+          <li>Documented GitHub repo</li>
+        </ul>
+      </div>
+      <div class="n-dcard"><em class="n-k k-borrow">Next, IT</em>
+        <ul class="n-list">
+          <li>Security review and authentication</li>
+          <li>Backend, hosting and admin tools</li>
+          <li>Moderation for the creator feed</li>
+        </ul>
+      </div>
+      <div class="n-dcard"><em class="n-k k-later">Later, launch</em>
+        <ul class="n-list">
+          <li>Beta test with real visitors and staff</li>
+          <li>QR, website and TikTok discovery go live</li>
+          <li>Public launch</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="n-split">
+      <figure><img class="n-img" src="githubfolders.webp" alt="GitHub repository for the Yerba Buena app showing its project folders" loading="lazy" decoding="async"><figcaption class="cap">Repo, file structure</figcaption></figure>
+      <figure><img class="n-img" src="readmefile.webp" alt="README documenting the app's overview, my role, process and tools" loading="lazy" decoding="async"><figcaption class="cap">Repo, README</figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <!-- REFLECTION -->
 <div class="sec-tinted">
