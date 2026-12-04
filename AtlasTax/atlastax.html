@@ -323,7 +323,13 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
 .vc{opacity:0;pointer-events:none;transition:opacity .2s ease}
 .hv:hover .vc,.hv:focus-within .vc,.hv.is-paused .vc{opacity:1;pointer-events:auto}
 @media (hover:none){.vc{opacity:1;pointer-events:auto}}
+/* no italics, no two-tone headlines */
+.hero h1 em, .h2 em, .h2-w em, .q p, .big-stat em { font-style: normal; }
+.hero h1 em, .h2 em, .h2-w em { color: inherit; }
 
+/* plainer tradeoff cards */
+.tcard { border-top: 1px solid var(--rule); }
+.tcard small { display: none; }
 </style>
 </head>
 <body>
@@ -347,7 +353,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   <div class="hero-scrim"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">Fintech</div>
-    <h1>One wrong form could <em>jeopardize your visa.</em></h1>
+    <h1>One wrong form could jeopardize your visa.</h1>
     <div class="hero-meta">
       <div class="hero-meta-item"><label>Role</label><span>Product Designer &middot; Built with Claude Code</span></div>
       <div class="hero-meta-item"><label>Timeline</label><span>Dec 2025 - present</span></div>
@@ -378,11 +384,11 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
 <div class="wrap">
   <div class="rev">
     <span class="lbl">Problem</span>
-    <h2 class="h2">Tax tools are built for U.S. residents, <em>not international students.</em></h2>
+    <h2 class="h2">Tax tools are built for U.S. residents, not international students.</h2>
   </div>
   <div class="g2 rev mt2">
     <p class="body">A U.S. citizen earning under $15,750 doesn&rsquo;t need to file. An 18-year-old international student with zero income still does, and one mistake can jeopardize their visa, immigration applications, and future employment.</p>
-    <p class="body">The system exists, just not for them. Residents have TurboTax. Non-resident students are left with confusion.</p>
+    <p class="body">Residents have TurboTax. Most non-resident students are left to work it out alone.</p>
   </div>
   <div class="big-stat rev">
     <b>1.2 million</b>
@@ -396,7 +402,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
 <div class="wrap">
   <div class="rev">
     <span class="lbl">Research</span>
-    <h2 class="h2">What the research revealed.</h2>
+    <h2 class="h2">Most students didn't know which form to file.</h2>
     <p class="body">Initial research involved 12 interviews with F-1 and OPT students.</p>
   </div>
 
@@ -429,8 +435,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   <div class="wrap">
     <div class="rev">
       <span class="lbl lbl-dark">The Flow</span>
-      <h2 class="h2 h2-w">The flow, <em>start to finish.</em></h2>
-      <p class="body body-w">The key moments from opening the app to closing it.</p>
+      <h2 class="h2 h2-w">From sign-up to forms.</h2>
     </div>
   <div class="flow">
     <div class="flow-row rev">
@@ -467,7 +472,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   <div class="wrap">
   <div class="rev">
     <span class="lbl">Decisions</span>
-    <h2 class="h2">Design decisions <em>behind the flow.</em></h2>
+    <h2 class="h2">Design decisions behind the flow.</h2>
   </div>
   <div class="decisions rev">
     <div>
@@ -488,7 +493,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
     <div>
       <div class="shot" style="--ar:4/3" data-label="Travel dates"><img src="decision-travel.webp" alt="Upload screen where the app reads travel dates from an I-94" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <h3>Ask for a few more documents to autofill</h3>
-      <p>We don&rsquo;t strictly need every document, but each one means less typing and fewer mistakes. E.g: for travel dates, you upload your I-94 instead of hunting down every trip.</p>
+      <p>The app doesn't need every document, but each one means less typing and fewer mistakes. For example, upload your I-94 instead of hunting down every trip date.</p>
     </div>
   </div>
 </div>
@@ -499,7 +504,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   <div class="wrap">
     <div class="rev">
       <span class="lbl">What Failed &amp; Tradeoffs</span>
-      <h2 class="h2">What I got wrong, <em>and what I chose not to build.</em></h2>
+      <h2 class="h2">What I got wrong, and what I chose not to build.</h2>
     </div>
 
 
@@ -588,7 +593,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
       <!-- failure 3 -->
   <div class="fx fx-split rev">
     <div>
-      <h3>Poor craft as I skipped the design system.</h3>
+      <h3>Skipping the design system made the screens inconsistent.</h3>
       <p>Without shared colors, type and components, every screen was designed from scratch and none of them quite matched. I built the system first, then rebuilt the screens on top of it.</p>
     </div>
     <figure>
@@ -613,7 +618,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   <div class="g2 rev">
     <div>
       <span class="lbl">How I Built It</span>
-      <h2 class="h2">Designed first, <em>then built with Claude Code.</em></h2>
+      <h2 class="h2">Designed first, then built with Claude Code.</h2>
     </div>
     <div>
       <p class="body">I designed the flow and the system, then built it with Claude Code from my Figma file, directing every screen and decision myself.</p>
@@ -628,7 +633,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
   <div class="wrap">
     <div class="rev">
       <span class="lbl lbl-dark">Impact</span>
-      <h2 class="h2 h2-w">The results, <em>mobile prototype.</em></h2>
+      <h2 class="h2 h2-w">The results, mobile prototype.</h2>
       
         </div>
 
@@ -642,7 +647,7 @@ footer{background:var(--ink);padding:3rem;display:flex;justify-content:space-bet
     <p class="note-w rev">These numbers are from the second round of usability testing of the mobile prototype. 15 F-1 students tested it on their own and answered a survey. Testing was unmoderated, so these are what testers reported, not what I observed. I've since rebuilt it web-first, and that version is untested. Next: test beta at NYU in the January to April 2027 tax season.</p>     <div class="pitch-block rev">
       <div class="pitch-n">
         2nd Place, San Francisco State University Lam Family College of Business Product Pitch Competition
-        <span>AtlasTax went from an initial UX prototype to a pitch-ready product strategy in 3 weeks. Pitching the product to business judges forced me to defend my design decisions through the lens of market viability, user trust, and business risk. I was also invited as guest speaker at the Epsilon Pi Tau inauguration at SFSU.</span>
+        <span>AtlasTax went from an initial UX prototype to a pitch-ready product strategy in 3 weeks. Pitching the product to business judges made me defend my design decisions to business judges: would people trust it, would it sell, and what could go wrong. I was also invited as guest speaker at the Epsilon Pi Tau inauguration at SFSU.</span>
       </div>
       <a class="pitch-link" href="https://cob.sfsu.edu/initiatives-centers/pitch-contest" target="_blank" rel="noopener">View Pitch Contest Details &rarr;</a>
       <div class="pitch-images">
