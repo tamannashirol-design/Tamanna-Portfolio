@@ -467,6 +467,13 @@ img,video{max-width:100%}
   .iter-2up{grid-template-columns:1fr;gap:.6rem;margin-top:0}
   .iter-2up .frame{margin-top:0;max-width:240px;margin-left:auto;margin-right:auto}
 }
+
+/* no italics, no two-tone headlines */
+.hero h1 em, .h2 em, .q p { font-style: normal; }
+.hero h1 em, .h2 em { color: inherit; }
+
+/* drop 01–03 on reflection cards */
+.r-n { display: none; }
 </style>
 </head>
 <body>
@@ -537,8 +544,8 @@ img,video{max-width:100%}
 <div class="wrap">
   <div class="rev">
     <span class="lbl">Research</span>
-    <h2 class="h2">What the research revealed.</h2>
-    <p class="body">Over one week, we interviewed 12 people: undocumented individuals, legal advocates, nonprofit leaders and community workers. Every session came back to trust.</p>
+    <h2 class="h2">Every session came back to trust.</h2>
+    <p class="body">Over one week, we interviewed 12 people: undocumented individuals, legal advocates, nonprofit leaders and community workers.</p>
     <p class="consent-note">Undocumented participants were not recorded and we never asked for their names. We only took notes, with each person&rsquo;s permission.</p>
   </div>
 
@@ -584,7 +591,7 @@ img,video{max-width:100%}
 <div class="wrap">
   <div class="rev">
     <span class="lbl">Iterations</span>
-    <h2 class="h2">Our first version lacked testing <em>trust.</em></h2>
+    <h2 class="h2">Our first version didn't earn trust.</h2>
     <p class="body">
         Our first round of testing revealed a deeper issue than usability. Users didn't trust the platform. So before fixing navigation, we went back and rebuilt the experience around trust.
       </p>
@@ -624,7 +631,7 @@ img,video{max-width:100%}
       <span class="iter-tag tag-a">Solution</span>
       <p>Each provider shows how it was verified: the State Bar or a community partner. Plus an About Us section.</p>      <div class="iter-2up">
         <div class="frame"><img src="Lawyer.webp" alt="Verified provider" loading="lazy" decoding="async"></div>
-        <div class="frame"><img src="Aboutus.webp" alt="OnveroAI chat" loading="lazy" decoding="async"></div>
+        <div class="frame"><img src="Aboutus.webp" alt="About us" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </div>

@@ -634,6 +634,13 @@ img,video{max-width:100%}
 .data-card.n-txt{text-align:left;padding:2rem}
 .n-ct{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:400;line-height:1.25;color:#fff;margin:0 0 .6rem}
 .data-card.n-txt .data-l{font-size:.9375rem;line-height:1.7;color:rgba(255,255,255,.75);margin:0}
+
+/* no italics, no two-tone headlines */
+.hero h1 em, .n-h1 em, .h2 em, .h2-w em, .q p { font-style: normal; }
+.hero h1 em, .n-h1 em, .h2 em, .h2-w em { color: inherit; }
+
+/* drop 01–03 on reflection cards */
+.r-n { display: none; }
 </style>
 </head>
 <body>
@@ -659,7 +666,7 @@ img,video{max-width:100%}
     <div class="logo-hero">
       <img src="logo.png" alt="YBGC logomark">
     </div>
-    <h1 class="n-h1">First in-house product designer at Yerba Buena Gardens, <em> I built an app to get Gen Z to touch grass.</em></h1>
+    <h1 class="n-h1">First in-house product designer at Yerba Buena Gardens, I built an app to get Gen Z to touch grass.</h1>
     <div class="hero-meta">
       <div class="hero-meta-item"><label>Role</label><span>End-to-end product design intern</span></div>
       <div class="hero-meta-item"><label>Tools</label><span>Figma &middot; Lovable &middot; Claude Code &middot; Cursor</span></div>
@@ -681,8 +688,8 @@ img,video{max-width:100%}
 <section class="sec">
   <div class="wrap n-scope">
     <span class="lbl">The problem</span>
-    <h2 class="h2">The Gardens aren&rsquo;t boring. <em>They&rsquo;re invisible to Gen Z.</em></h2>
-    <p class="body">They have no digital footprint in the one place this age group actually looks. I interviewed 5 staff and leaders, then 6 people aged 18&ndash;25: 4 who had never visited, 1 regular and 1 had visited without realizing it was YBG.</p>
+    <h2 class="h2">The Gardens aren&rsquo;t boring. They&rsquo;re invisible to Gen Z.</h2>
+    <p class="body">The Gardens don't use social media, where this age group looks for things to do. I interviewed 5 staff and leaders, then 6 people aged 18&ndash;25: 4 who had never visited, 1 regular and 1 had visited without realizing it was YBG.</p>
     <div class="g2 top mt3">
       <div class="q" style="margin:0"><p>&ldquo;That&rsquo;s the one group we&rsquo;ve never figured out the magic pill for, at seven different parks and recreation departments, seven different cities.&rdquo;</p><cite>Executive Director, YBG</cite></div>
       <div class="q" style="margin:0"><p>&ldquo;I don&rsquo;t think people are going on our website to look things up. People go on social media to look things up.&rdquo;</p><cite>Special Projects Manager, YBG</cite></div>
@@ -698,7 +705,7 @@ img,video{max-width:100%}
 <section class="sec">
   <div class="wrap">
     <span class="lbl">The flow</span>
-    <h2 class="h2">Everything in the app <em>leads back to the Gardens.</em></h2>
+    <h2 class="h2">Everything in the app leads back to the Gardens.</h2>
     <div class="n-app"><div class="n-tabs" role="tablist"><button type="button" role="tab" class="n-tab on" aria-selected="true"><b>Opening</b><span>An illustrated entrance to the Gardens plays every time the app opens.</span></button><button type="button" role="tab" class="n-tab" aria-selected="false"><b>What&rsquo;s on</b><span>Explore what&rsquo;s happening at the Gardens, then RSVP to an event right from there.</span></button><button type="button" role="tab" class="n-tab" aria-selected="false"><b>Explore</b><span>A feed of the Gardens&rsquo; own videos. Next, creators add theirs and TikTok ads drive downloads.</span></button><button type="button" role="tab" class="n-tab" aria-selected="false"><b>Badges</b><span>Earned by engaging with the Gardens: going to events, exploring and visiting.</span></button><button type="button" role="tab" class="n-tab" aria-selected="false"><b>Profile</b><span>Track your progress and redeem rewards at the Gardens.</span></button></div><div class="n-phone"><div class="n-screen"><video src="app-intro.mp4" aria-label="The illustrated intro animation that plays when the app opens" muted loop playsinline preload="auto"></video><video src="app-events.mp4" aria-label="Screen recording of browsing events and the filters" muted loop playsinline preload="metadata"></video><video src="app-explore.mp4" aria-label="Screen recording of the Explore video feed" muted loop playsinline preload="metadata"></video><video src="app-badges.mp4" aria-label="Screen recording of the Badges screen" muted loop playsinline preload="metadata"></video><video src="app-profile.mp4" aria-label="Screen recording of the Profile and redeeming a reward" muted loop playsinline preload="metadata"></video></div></div></div>
   </div>
 </section>
@@ -707,7 +714,7 @@ img,video{max-width:100%}
 <div class="sec-tinted">
   <div class="wrap n-scope">
     <span class="lbl">v1 to v2</span>
-    <h2 class="h2">The first version worked<em> but it didn&rsquo;t look like the Gardens.</em></h2>
+    <h2 class="h2">The first version worked but it didn&rsquo;t look like the Gardens.</h2>
     <p class="body">The existing system wasn&rsquo;t expressing the place, so I replaced it with something calmer, closer to how the Gardens feel: an escape from the city&rsquo;s noise.</p>
     <div class="n-ba stack">
       <figure><img class="n-img" src="v1-screens.webp" alt="Version 1 screens: onboarding, events, explore, wander map and profile" loading="lazy"><figcaption class="cap">v1 screens</figcaption></figure>
@@ -718,7 +725,7 @@ img,video{max-width:100%}
       <figure class="n-pick"><img class="n-img" src="ds-v2.webp" alt="Version 2 design system: colour, type and components" loading="lazy"><figcaption class="cap">v2 design system: Bricolage Grotesque, a rounded body face, Paper, Ink, Fern and a small Marigold accent</figcaption></figure>
     </div>
     <div class="g3 mt3">
-      <div class="card"><h4>Cleaner typefaces</h4><p>Changed to a complimentary font pairing which feel similar.</p></div>
+      <div class="card"><h4>Cleaner typefaces</h4><p>Changed to a font pairing that feels more cohesive.</p></div>
       <div class="card"><h4>Hierarchy fixed</h4><p>One clear thing per screen, so the eye knows where to go first.</p></div>
       <div class="card"><h4>Color tightened</h4><p>A calm base with one small accent for the moments that matter.</p></div>
     </div>
@@ -729,7 +736,7 @@ img,video{max-width:100%}
 <section class="sec">
   <div class="wrap n-scope">
     <span class="lbl">Events</span>
-    <h2 class="h2">Three versions of Events. <em>One made it.</em></h2>
+    <h2 class="h2">I tried three versions of Events.</h2>
     <div class="n-split">
       <div>
         <span class="iter-tag tag-b">Failed &middot; Version 1</span>
@@ -765,7 +772,7 @@ img,video{max-width:100%}
   <div class="wrap n-scope">
     <div class="n-tear">
       <div class="n-shot" style="--ar:876/1714;--pw:240px"><video src="events-tear.mp4" aria-label="Screen recording of the RSVP ticket tear" muted loop playsinline preload="metadata"></video></div>
-      <div><span class="lbl lbl-dark">Events &middot; RSVP</span><h3 class="h2 h2-w" style="font-size:1.9rem">The ticket tear</h3><p class="body body-w">When you RSVP, your ticket tears off the poster. A small moment that makes the commitment feel real.</p></div>
+      <div><span class="lbl lbl-dark">Events &middot; RSVP</span><h3 class="h2 h2-w" style="font-size:1.9rem">The ticket tear</h3><p class="body body-w">When you RSVP, your ticket tears off the poster. It shows you've claimed a spot.</p></div>
     </div>
   </div>
 </div>
@@ -774,7 +781,7 @@ img,video{max-width:100%}
 <div class="sec-tinted">
   <div class="wrap n-scope">
     <span class="lbl">Badges</span>
-    <h2 class="h2">Testing showed the badge flow was confusing, <em>so I rebuilt it as collectible cards.</em></h2>
+    <h2 class="h2">Testing showed the badge flow was confusing, so I rebuilt it as collectible cards.</h2>
     <div class="n-split">
       <div>
         <span class="iter-tag tag-b">v1 &middot; What testing found</span>
@@ -786,12 +793,12 @@ img,video{max-width:100%}
     <div class="n-dec">
       <div class="n-dcard n-pick">
         <div class="n-panel"><div class="n-shot" style="--ar:876/1714"><video src="badges-flow.mp4" aria-label="Screen recording of the badges screen and a badge opening into a card" muted loop playsinline preload="metadata"></video></div></div>
-        <h3>Cards you want to collect</h3>
+        <h3>Collectible badge cards</h3>
         <p>Each badge opens into a card with tilt and a foil sweep, collected like a set.</p>
       </div>
       <div class="n-dcard n-pick">
         <div class="n-panel"><div class="n-shot" style="--ar:876/1714"><video src="badges-rare.mp4" aria-label="Screen recording of a rare and an epic badge card" muted loop playsinline preload="metadata"></video></div></div>
-        <h3>Rarity you can feel</h3>
+        <h3>Rare and epic cards</h3>
         <p>Rare and epic cards are metallic, with a light that catches as you move.</p>
       </div>
       <div class="n-dcard n-pick">
@@ -813,8 +820,8 @@ img,video{max-width:100%}
 <div class="sec-dark">
   <div class="wrap">
     <span class="lbl lbl-dark">Results</span>
-    <h2 class="h2 h2-w">84.8% task success <em>on the hi-fi build.</em></h2>
-    <p class="body body-w">Six participants completed five core tasks, measured on success, time and errors. I also ran an A/B test on the RSVP confirm gesture and a short SUS survey.</p>
+    <h2 class="h2 h2-w">84.8% task success in v1 testing.</h2>
+    <p class="body body-w">Six participants completed five core tasks, measured on success, time and errors, as well as a short SUS survey.</p>
 
     <div class="data-row">
       <div class="data-card"><span class="data-n">84.8%</span><span class="data-l">Overall task success</span></div>
@@ -838,7 +845,7 @@ img,video{max-width:100%}
 
     <div class="mt4">
       <span class="lbl lbl-dark">Discovery &amp; retention</span>
-      <h2 class="h2 h2-w">How they find us, <em>and what brings them back.</em></h2>
+      <h2 class="h2 h2-w">How people find the app, and what brings them back.</h2>
     </div>
     <div class="data-row two">      <div class="data-card n-txt">
         <h4 class="n-ct">Discovery</h4>
@@ -868,7 +875,7 @@ img,video{max-width:100%}
 <div class="sec-tinted">
   <div class="wrap n-scope">
     <span class="lbl">Built with AI</span>
-    <h2 class="h2">Designed in Figma, built in Lovable, <em>refined with Claude Code.</em></h2>
+    <h2 class="h2">Designed in Figma, built in Lovable, refined with Claude Code.</h2>
     <p class="body">I designed the screens in Figma, generated the first build in Lovable, then iterated with Claude Code.</p>
     <div class="n-split n-figma">
       <div><h3>A Figma file built to be handed off.</h3><p>Handing a file to Lovable and Cursor is unforgiving, since nothing carries over automatically. So I built text and color styles and auto layout into every screen, so it could be built as a system.</p></div>
@@ -879,7 +886,7 @@ img,video{max-width:100%}
       <div><h3>One prompt, one result</h3><p>A real prompt I wrote for the badges page, with the order, sizes and spacing spelled out, next to the screen it produced.</p></div>
     </div>
     <div class="n-dcard" style="margin-top:1.5rem">
-      <h3 style="margin-top:0">A bug Figma would never show</h3>
+      <h3 style="margin-top:0">	What only the real app revealed</h3>
       <p>A Figma prototype only plays the paths I drew. Using the real app, with real state and real taps, uncovered usability issues that two rounds of testing on the prototype never did.</p>
     </div>
   </div>
@@ -889,7 +896,7 @@ img,video{max-width:100%}
 <section class="sec">
   <div class="wrap n-scope">
     <span class="lbl">Handoff</span>
-    <h2 class="h2">I built the MVP, <em>and YBG&rsquo;s IT team is taking it to launch.</em></h2>
+    <h2 class="h2">I built the MVP, and YBG&rsquo;s IT team is taking it to launch.</h2>
     <p class="body">Before handoff, I presented the design to YBG&rsquo;s executive director, then delivered specifications and documentation to their IT team.</p>
 
     <div class="n-dec c3">
