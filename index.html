@@ -102,11 +102,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;justify-content
 
 /* ── HERO ── */
 .hero-tagline-large{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:300;font-style:italic;color:var(--onhero);letter-spacing:-.02em;line-height:1}
-#tag-barriers{position:relative;color:var(--coral);transition:color .5s ease .55s;}
-#tag-barriers::after{content:'';position:absolute;left:0;top:50%;height:2px;width:0;background:var(--coral);transition:width .45s ease;}
-#tag-barriers.struck::after{width:100%}
-#tag-barriers.struck{color:var(--onhero-dim)}
-#tag-rest span{display:inline-block;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+
 
 @media (max-width:600px){
   .hero-headline{max-width:90%}
@@ -600,7 +596,6 @@ footer {
 .hero-status-sep{color:rgba(255,255,255,.35)}
 .hero-status-dot{width:8px;height:8px;border-radius:50%;background:#8FA05A;position:relative;flex-shrink:0;margin-right:.15rem}
 .hero-status-dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:#8FA05A;animation:statusPulse 2.4s ease-out infinite}
-#tag-rest .tag-word{display:inline-block;white-space:nowrap;opacity:1;transform:none}
 @media (max-width:600px){.hero-status-sep{display:none}.hero-status{gap:.35rem .55rem}.hero-status>span:last-child{flex-basis:100%;padding-left:calc(8px + .7rem)}}
 @keyframes statusPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hero-status-dot::after{animation:none}}
@@ -653,6 +648,54 @@ img,video{max-width:100%}
 .h2-w em{color:rgba(255,255,255,.72)}
 .palette-hex{background:rgba(0,0,0,.62)!important;color:#fff!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.strike {
+  position: relative;
+  display: inline-block;
+}
+.strike::after {
+  content: '';
+  position: absolute;
+  left: -0.05em;
+  right: -0.05em;
+  top: 55%;
+  height: 0.07em;
+  background: var(--coral);
+  transform-origin: left;
+  animation: strikeAcross 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.8s both;
+}
+@keyframes strikeAcross {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+/* align hero with Selected Work */
+.hero-inner {
+  max-width: 1360px;
+  padding: clamp(110px, 12vw, 170px) 3rem 0;
+  margin-bottom: auto;
+}
+.hero-bottom-bar {
+  width: calc(100% - 6rem);
+  max-width: calc(1360px - 6rem);
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (max-width: 960px) {
+  .hero-inner { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .hero-bottom-bar {
+    width: calc(100% - 3rem);
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+/* hide the button dot, keep the hover fill */
+@media (min-width: 601px) {
+  .hero-btn::before {
+    opacity: 0;
+    transition: all .3s ease;
+  }
+  .hero-btn:hover::before { opacity: 1; }
+  .cta-actions .hero-btn { padding: 0 1.6rem; } /* re-centres "Get in touch" */
+}
 </style>
 </head>
 <body>
@@ -673,35 +716,27 @@ img,video{max-width:100%}
 
 <!-- ═══ HERO ═══ -->
 <section class="hero">
-  <div class="hero-inner" style="margin-bottom:auto;padding-top:100px">
-    <span class="hero-eyebrow">Product Designer</span>
-    <h1 class="hero-name">Tamanna <em>Shirol</em></h1>
-    <p class="hero-headline">I design for people navigating systems that weren't built for&nbsp;them.</p>
+  <div class="hero-inner">
+    <h1 class="hero-headline">
+      Tamanna is an artist-first product designer who turns
+      <span class="strike">barriers</span>
+      into better beginnings.
+    </h1>
+
     <div class="hero-actions">
       <a href="./TamannaResume.pdf" class="hero-btn" target="_blank" rel="noopener">
         <span class="btn-text">Resume</span>
-        <span class="btn-hover">
-          Resume
-          <span>→</span>
-        </span>
+        <span class="btn-hover">Resume <span aria-hidden="true">→</span></span>
       </a>
-      <a
-        href="mailto:tamanna.shirol@gmail.com"
-        class="hero-btn"
-      >
+      <a href="mailto:tamanna.shirol@gmail.com" class="hero-btn">
         <span class="btn-text">Contact</span>
-        <span class="btn-hover">
-          Contact
-          <span>→</span>
-        </span>
+        <span class="btn-hover">Contact <span aria-hidden="true">→</span></span>
       </a>
-    
     </div>
   </div>
 
   <div class="hero-bottom-bar">
-    <p class="hero-tagline-large">I turn <span id="tag-barriers">barriers</span><span id="tag-rest"></span></p>
-    <p class="hero-status">MS Emerging Technologies in User Experience Design · NYU</p>
+    <p class="hero-status">MS Emerging Technologies in User Experience Design at New York University</p>
   </div>
 </section>
 
