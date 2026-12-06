@@ -967,5 +967,22 @@ document.addEventListener('keydown', e => {
   </script>
 <!-- Visitor stats (GoatCounter: free, no cookies). Dashboard: https://tamannashirol.goatcounter.com -->
 <script data-goatcounter="https://tamannashirol.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  (function(){
+    var vids=document.querySelectorAll('.pm-vid video');
+    var warm=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var v=e.target; warm.unobserve(v);
+      v.preload='auto';
+      if(v.paused&&v.readyState<2)v.load();
+    })},{rootMargin:'800px 0px'});
+    vids.forEach(function(v){
+      var p=v.getAttribute('poster');
+      v.style.background='url("'+p+'") center/cover no-repeat';
+      new Image().src=p;
+      warm.observe(v);
+    });
+  })();
+  </script>
 </body>
 </html>
