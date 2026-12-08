@@ -3990,7 +3990,7 @@ const WM=[1209,1209,1101,1321].map(v=>P?Math.round(TH*1800/v):MW),HM=P?TH:MH;
 const clean=t=>t.replace(/ /g,' ').trim();
 const eyebrow=['Product design · Mobile app','Product design · ML dashboard','Product design · Web and mobile','Conversational design · Web app'];
 const M=[...document.querySelectorAll('main#work > section.work')].map((s,k)=>{const st=s.querySelector('.stage'),cv=s.querySelector('img.cover');return{href:st.dataset.href||'',img:cv?cv.getAttribute('src'):'',alt:cv?cv.alt:'',h:clean(s.querySelector('h2').textContent),p:clean(s.querySelector('.lead').textContent),e:eyebrow[k]||''}});
-const NM=['I turned 100+ free events Gen Z never heard of into an app where showing up earns rewards.','Making “59% accurate” actually mean something, with one dashboard where quant students compare models.','International students file taxes in a system no one explained to them, so I built the app that walks them through it.','Fake “notarios” prey on undocumented immigrants. Onvero connects them to verified legal help.'],LN=['Internship at Yerba Buena Gardens Conservancy · MVP in engineering handoff\n84.8% task success','NYU Tandon Active Portfolio Management VIP\n75 results from 54 models, 5 trainable live','2nd place at the SF State business school pitch\n14 of 15 testers felt less anxious','BRIDGEGOOD UX Design Apprenticeship, showcased at Wells Fargo HQ\nTask success 30% to 70%'];
+const NM=['I turned 100+ free events Gen Z never heard of into an app where showing up earns rewards.','Making “59% accurate” actually mean something, with one dashboard where quant students compare models.','International students file taxes in a system no one explained to them, so I built the app that walks them through it.','Fake “notarios” prey on undocumented immigrants. Onvero connects them to verified legal help.'],LN=['Internship at Yerba Buena Gardens Conservancy, MVP in engineering handoff\n84.8% task success','NYU Tandon Active Portfolio Management VIP\n75 results from 54 models, 5 trainable live','2nd place at the SF State business school pitch\n14 of 15 testers felt less anxious','BRIDGEGOOD UX Design Apprenticeship, showcased at Wells Fargo HQ\nTask success 30% to 70%'];
 const LB={'p-root':'Root · mockup','p-building':'Building · rendering','p-filter':'Filter · mockup','p-book':'Book · mockup','p-oakland':'Inspire Oakland','p-cultivar':'Cultivar · mockup','p-chair':'Chair','p-magazine':'Magazine · mockup','p-diffuser':'Diffuser · in situ','p-waterfilter':'Water filter · hero','p-panel':'Panel · rendering','p-billboard':'Billboard · mockup','art-astro':'Astro','art-bow':'Bow','art-catrina':'La Catrina','art-chess':'Chess','art-hands':'Hands','art-jacket':'Jacket','art-jeans':'Jeans','art-killua':'Killua','art-laundry':'Laundry','art-leaves':'Leaves','art-mug':'Mug','art-pencil':'Pencil','art-rapper':'Rapper','art-skeleton':'Skeleton','art-sneakerpaint':'Sneaker paint','art-stool':'Stool','art-tupac':'Tupac','art-wedding':'Wedding'};
 const F=['a-xxxpaint','a-capchars','a-bleed','a-hands2','a-tupac2','a-wooden2','a-dragon','a-medusa','a-suitportrait','a-gradcappaint','a-leaves2','a-rainbow','a-cameron2','a-juicexxx2','a-wedding2','a-jordan2','a-jacketblack','a-sfstamp','a-familyportrait','a-catrina2','a-xxxpaint','a-cameron2','a-dragon','a-rainbow','a-jacketpink','a-laundry2','a-jeans2','a-leaves2','a-tupac2','a-wooden2','a-capchars','a-bleed','a-hands2'];
 const lbl=f=>LB[f]||f;
@@ -4096,11 +4096,11 @@ function go(n){n=Math.max(0,Math.min(N,n));if(n===i||busy||!(b.classList.contain
  requestAnimationFrame(step)}
 let acc=0,lw=0,hold=false,la=0,low=0,up=0;
 addEventListener('wheel',e=>{if(!(b.classList.contains('wf')&&!b.classList.contains('gal')))return;e.preventDefault();const n=performance.now(),d=e.deltaY,ad=Math.abs(d),gap=e.timeStamp-lw;lw=e.timeStamp;
- /* a new swipe is a pause, a change of direction, or the scroll speeding up 3 times in a row */
- const flip=d*la<0&&ad>=4;if(ad>Math.abs(la)){up++}else{up=0;low=ad}if(d)la=d;
+ /* a new swipe is a short break, a change of direction, or the scroll clearly speeding up again */
+ const flip=d*la<0&&ad>=4;if(d)la=d;low=Math.min(low,ad);up=ad>=10&&ad>low*1.6?up+1:0;
  if(gap>200){hold=false;acc=0}
- if(busy||n<lockUntil){hold=true;acc=0;return}
- if(hold&&(flip||(up>=3&&ad>=12&&ad>low*2))){hold=false;acc=0}
+ if(busy||n<lockUntil){hold=true;acc=0;low=ad;up=0;return}
+ if(hold&&(flip||(gap>80&&ad>=8)||up>=2)){hold=false;acc=0}
  if(hold)return;acc+=d;if(Math.abs(acc)>30){go(i+(acc>0?1:-1));acc=0;hold=true;up=0;low=ad}},{passive:false});
 let ty0=null;const wf=document.getElementById('wf');
 wf.addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
