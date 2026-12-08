@@ -4366,4 +4366,11 @@ window.addEventListener('hashchange',function(){setTimeout(init,300)});
 })();
 </script>
 <script>(function(){var nav=document.querySelector('nav'),t=document.getElementById('navtog');if(!nav||!t)return;function set(o){nav.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false')}t.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('open'))});document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false)});nav.querySelectorAll('#navmenu a').forEach(function(a){a.addEventListener('click',function(){set(false)})});addEventListener('hashchange',function(){set(false)});addEventListener('scroll',function(){set(false)},{passive:true});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>
+<script>
+  window.goatcounter={path:function(){return location.pathname+location.hash}};
+  addEventListener('hashchange',function(){
+    if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+location.hash});
+  });
+  </script>
+  <script data-goatcounter="https://tamannashirol.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
