@@ -1855,6 +1855,12 @@ body.ov #onv-content{display:block}
 body.ov #at-content,body.ov #ybg-content{display:none}
 #atpage .ov-hero{padding-bottom:0}
 #atpage .ov-hero h1{max-width:14em}
+#atpage .yb-prob{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:4rem;align-items:center;margin-bottom:2.5rem}
+#atpage .yb-prob .h2{margin-bottom:1.2rem}
+#atpage .yb-prob-img{margin:0;aspect-ratio:2556/3015;border-radius:var(--r);overflow:hidden;background:var(--tint,#f1ece0)}
+#atpage .yb-prob-img img{display:block;width:100%;height:100%;object-fit:cover;font-size:0;color:transparent}
+@media(max-width:900px){#atpage .yb-prob{gap:2rem}}
+@media(max-width:560px){#atpage .yb-prob{grid-template-columns:1fr}}
 #atpage .ov-split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4rem;align-items:center}
 #atpage .ov-split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4rem;align-items:center;margin-top:2.5rem}
 #atpage .ov-obs{margin-top:0}
@@ -3083,9 +3089,14 @@ body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:no
 
 <section class="sec">
   <div class="wrap">
-    <span class="lbl">The problem</span>
-    <h2 class="h2">The Gardens aren&rsquo;t boring. They&rsquo;re invisible to Gen Z.</h2>
-    <p class="body">They have no digital footprint in the one place this age group actually looks. I interviewed 5 staff and leaders, then 6 people aged 18&ndash;25: 4 who had never visited, 1 regular and 1 who had visited without realizing it was YBG.</p>
+    <div class="yb-prob">
+      <div>
+        <span class="lbl">The problem</span>
+        <h2 class="h2">The Gardens aren&rsquo;t boring. They&rsquo;re invisible to Gen Z.</h2>
+        <p class="body">They have no digital footprint in the one place this age group actually looks. I interviewed 5 staff and leaders, then 6 people aged 18&ndash;25: 4 who had never visited, 1 regular and 1 who had visited without realizing it was YBG.</p>
+      </div>
+      <figure class="yb-prob-img"><img src="ybg-heroimg.webp" width="1400" height="1651" alt="Yerba Buena Gardens" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace('.webp','.png')"></figure>
+    </div>
     <div class="yb-quotes">
       <blockquote class="yb-quote"><p>That&rsquo;s the one group we&rsquo;ve never figured out the magic pill for, at seven different parks and recreation departments, seven different cities.</p><cite>Executive Director, YBG</cite></blockquote>
       <blockquote class="yb-quote"><p>I don&rsquo;t think people are going on our website to look things up. People go on social media to look things up.</p><cite>Special Projects Manager, YBG</cite></blockquote>
