@@ -2063,21 +2063,15 @@ body.yb #at-content{display:none}
 #atpage #ybg-content .yb-feats{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem}
 @media(max-width:900px){#atpage #ybg-content .yb-feats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){#atpage #ybg-content .yb-feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#atpage #ybg-content .ab-app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4rem;align-items:center;margin-top:2.5rem}
-#atpage #ybg-content .ab-tabs{display:flex;flex-direction:column;gap:.25rem}
-#atpage #ybg-content .ab-tab{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:1.1rem 1.4rem;border-radius:16px;border:1px solid transparent;transition:background .25s,border-color .25s}
-#atpage #ybg-content .ab-tab b{display:block;font-size:1.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:rgba(20,20,20,.45);transition:color .25s}
-#atpage #ybg-content .ab-tab span{display:block;max-height:0;overflow:hidden;opacity:0;font-size:1rem;line-height:1.7;color:var(--mid);max-width:28em;transition:max-height .35s,opacity .3s,margin .3s}
-#atpage #ybg-content .ab-tab:hover b{color:rgba(20,20,20,.75)}
-#atpage #ybg-content .ab-tab.on{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.8);box-shadow:0 10px 28px rgba(20,22,28,.08)}
-#atpage #ybg-content .ab-tab.on b{color:#141414}
-#atpage #ybg-content .ab-tab.on span{max-height:9em;opacity:1;margin-top:.5rem}
-#atpage #ybg-content .ab-tab:focus-visible{outline:2px solid #6b4a2b;outline-offset:2px}
-#atpage #ybg-content .ab-phone{padding:1rem;background:rgba(242,232,201,.4);border-radius:var(--r)}
-#atpage #ybg-content .ab-screen{position:relative;width:min(270px,calc(100vw - 8rem));aspect-ratio:876/1712;border-radius:calc(min(270px,100vw - 8rem)*.082);overflow:hidden;background:#261f18}
-#atpage #ybg-content .ab-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
-#atpage #ybg-content .ab-screen video.on{opacity:1}
-@media(max-width:800px){#atpage #ybg-content .ab-app{grid-template-columns:1fr;gap:1.5rem;justify-items:center}#atpage #ybg-content .ab-phone{order:-1}#atpage #ybg-content .ab-tabs{width:100%}}
+#atpage #ybg-content .yb-steps{list-style:none;margin:clamp(3.5rem,8vh,5rem) 0 0;padding:0;display:flex;flex-direction:column;gap:clamp(7rem,18vh,11rem)}
+#atpage #ybg-content .yb-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(3rem,7vw,7rem);row-gap:1.5rem}
+#atpage #ybg-content .yb-steps li:nth-child(even){grid-template-columns:minmax(0,1fr) auto}
+#atpage #ybg-content .yb-steps li:nth-child(odd) .yb-step-copy{order:2}
+#atpage #ybg-content .yb-step-n{display:grid;place-items:center;width:2.25rem;height:2.25rem;margin-bottom:1rem;border-radius:50%;background:#6b4a2b;color:#fff;font:600 1rem/1 var(--ui)}
+#atpage #ybg-content .yb-step-copy h3{margin:0 0 .75rem;font-size:clamp(1.6rem,2.6vw,2.25rem)!important}
+#atpage #ybg-content .yb-step-copy p{margin:0;max-width:none!important;font-size:clamp(1.15rem,1.8vw,1.5rem)!important;line-height:1.6}
+#atpage #ybg-content .yb-steps .shot.dev{width:min(var(--phw),76vw)!important}
+@media(max-width:700px){#atpage #ybg-content .yb-steps{gap:5rem}#atpage #ybg-content .yb-steps li,#atpage #ybg-content .yb-steps li:nth-child(even){grid-template-columns:minmax(0,1fr);justify-items:center}#atpage #ybg-content .yb-steps li:nth-child(odd) .yb-step-copy{order:0}#atpage #ybg-content .yb-step-copy{width:100%}}
 #atpage .yb-fails{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.45rem}
 #atpage .yb-fails li{position:relative;padding-left:1.1rem;color:var(--mid);line-height:1.5}
 #atpage .yb-fails li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#9b1c31}
@@ -3113,7 +3107,28 @@ body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:no
   <div class="wrap">
     <span class="lbl">The flow</span>
     <h2 class="h2">Gen Z lives on social media, so the app brings the Gardens there.</h2>
-    <div class="ab-app"><div class="ab-tabs" role="tablist"><button type="button" role="tab" class="ab-tab on" aria-selected="true" data-i="0"><b>Opening</b><span>An illustrated entrance to the Gardens plays every time the app opens.</span></button><button type="button" role="tab" class="ab-tab" aria-selected="false" data-i="1"><b>What&rsquo;s on</b><span>Explore what&rsquo;s happening at the Gardens, then RSVP to an event right from there.</span></button><button type="button" role="tab" class="ab-tab" aria-selected="false" data-i="2"><b>Explore</b><span>A feed of the Gardens&rsquo; own videos. Next, creators add theirs and TikTok ads drive downloads.</span></button><button type="button" role="tab" class="ab-tab" aria-selected="false" data-i="3"><b>Badges</b><span>Earned by engaging with the Gardens: going to events, exploring and visiting.</span></button><button type="button" role="tab" class="ab-tab" aria-selected="false" data-i="4"><b>Profile</b><span>Track your progress and redeem rewards at the Gardens.</span></button></div><div class="ab-phone"><div class="ab-screen"><video src="app-intro.mp4" aria-label="The illustrated intro animation that plays when the app opens" muted loop playsinline preload="none"></video><video src="app-events.mp4" aria-label="Screen recording of browsing events and the filters" muted loop playsinline preload="none"></video><video src="app-explore.mp4" aria-label="Screen recording of the Explore video feed" muted loop playsinline preload="none"></video><video src="app-badges.mp4" aria-label="Screen recording of the Badges screen" muted loop playsinline preload="none"></video><video src="app-profile.mp4" aria-label="Screen recording of the Profile and redeeming a reward" muted loop playsinline preload="none"></video></div></div></div>
+    <ol class="yb-steps yb-big">
+      <li>
+        <div class="yb-step-copy"><span class="yb-step-n">1</span><h3>Opening</h3><p>An illustrated entrance to the Gardens plays every time the app opens.</p></div>
+        <div class="shot dev" style="--ar:876/1714" data-label="Opening"><video class="flow-vid" src="app-intro.mp4" aria-label="The illustrated intro animation that plays when the app opens" muted loop playsinline preload="none"></video></div>
+      </li>
+      <li>
+        <div class="yb-step-copy"><span class="yb-step-n">2</span><h3>What&rsquo;s on</h3><p>Explore what&rsquo;s happening at the Gardens, then RSVP to an event right from there.</p></div>
+        <div class="shot dev" style="--ar:876/1714" data-label="What&rsquo;s on"><video class="flow-vid" src="app-events.mp4" aria-label="Screen recording of browsing events and the filters" muted loop playsinline preload="none"></video></div>
+      </li>
+      <li>
+        <div class="yb-step-copy"><span class="yb-step-n">3</span><h3>Explore</h3><p>A feed of the Gardens&rsquo; own videos. Next, creators add theirs and TikTok ads drive downloads.</p></div>
+        <div class="shot dev" style="--ar:876/1714" data-label="Explore"><video class="flow-vid" src="app-explore.mp4" aria-label="Screen recording of the Explore video feed" muted loop playsinline preload="none"></video></div>
+      </li>
+      <li>
+        <div class="yb-step-copy"><span class="yb-step-n">4</span><h3>Badges</h3><p>Earned by engaging with the Gardens: going to events, exploring and visiting.</p></div>
+        <div class="shot dev" style="--ar:876/1714" data-label="Badges"><video class="flow-vid" src="app-badges.mp4" aria-label="Screen recording of the Badges screen" muted loop playsinline preload="none"></video></div>
+      </li>
+      <li>
+        <div class="yb-step-copy"><span class="yb-step-n">5</span><h3>Profile</h3><p>Track your progress and redeem rewards at the Gardens.</p></div>
+        <div class="shot dev" style="--ar:876/1714" data-label="Profile"><video class="flow-vid" src="app-profile.mp4" aria-label="Screen recording of the Profile and redeeming a reward" muted loop playsinline preload="none"></video></div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -3140,7 +3155,7 @@ body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:no
 </div>
 
 <!-- Events -->
-<section class="sec">
+<section class="sec yb-big">
   <div class="wrap">
     <span class="lbl">Events</span>
     <h2 class="h2">Three versions of Events. One made it.</h2>
@@ -3175,7 +3190,7 @@ body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:no
   </div>
 </section>
 
-<div class="sec-dark flow-dark">
+<div class="sec-dark flow-dark yb-big">
   <div class="wrap">
     <div class="flow">
       <div class="flow-row yb-tear">
@@ -3191,7 +3206,7 @@ body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:no
   <div class="wrap">
     <span class="lbl">Badges</span>
     <h2 class="h2">Testing showed the badge flow was confusing, so I rebuilt it as collectible cards.</h2>
-    <div class="fx fx-split">
+    <div class="fx fx-split yb-big">
       <div>
         <span class="tag tag-b">v1 &middot; What testing found</span>
         <h3>The weakest task, at 53.3%.</h3>
@@ -3324,17 +3339,6 @@ body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:no
     </ul>
   </div>
 </div>
-<script>
-(function(){var root=document.querySelector('.ab-app');if(!root)return;
-var tabs=[].slice.call(root.querySelectorAll('.ab-tab')),vids=[].slice.call(root.querySelectorAll('video'));
-var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,vis=false,cur=0;
-function show(n){cur=n;tabs.forEach(function(t,i){t.classList.toggle('on',i===n);t.setAttribute('aria-selected',i===n)});
- vids.forEach(function(v,i){v.classList.toggle('on',i===n);if(i!==n){v.pause()}else{v.currentTime=0;if(vis&&!rm){var p=v.play();if(p&&p.catch)p.catch(function(){})}}})}
-tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)})});
-new IntersectionObserver(function(e){vis=e[0].isIntersecting;var v=vids[cur];if(vis&&!rm){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.4}).observe(root.querySelector('.ab-phone'));
-vids[0].classList.add('on');
-})();
-</script>
 </div><!-- /ybg-content -->
 
 <style>
@@ -3511,7 +3515,7 @@ footer.foot .foot-bar a:hover{color:#5b3d22!important}
 #atpage #ybg-content,#ybg-content{--phw:190px;--ph:190px;--phr:29px}
 #atpage #ybg-content .shot.dev{box-sizing:content-box;position:relative;display:block;overflow:hidden;isolation:isolate;transform:translateZ(0);width:min(calc(100% - 6px),var(--phw))!important;max-width:var(--phw)!important;min-width:0!important;flex:0 0 auto;margin-left:auto!important;margin-right:auto!important;aspect-ratio:876/1714!important;height:auto;border:3px solid #0b0b0d;border-radius:var(--phr)!important;background:#0b0b0d!important;box-shadow:0 0 0 1.5px #8d897f,0 0 0 2.5px #3a3732,0 14px 28px rgba(40,28,10,.22)}
 #atpage #ybg-content .shot.dev::before{display:none!important}
-#atpage #ybg-content .shot.dev::after{content:"";position:absolute;z-index:3;top:5px;left:50%;transform:translateX(-50%);width:44px;height:12px;border-radius:99px;background:#050506;box-shadow:0 0 0 1px #1d1d20}
+#atpage #ybg-content .shot.dev::after{content:"";position:absolute;z-index:3;top:1.1%;left:50%;transform:translateX(-50%);width:27%;aspect-ratio:3.14/1;border-radius:99px;background:#050506;box-shadow:0 0 0 1px #1d1d20}
 #atpage #ybg-content .shot.dev video,#atpage #ybg-content .shot.dev img{position:absolute!important;inset:0;width:100%!important;height:100%!important;border-radius:0!important;background:#261f18;object-position:top center}
 #atpage #ybg-content .shot.dev video{object-fit:cover!important;object-position:50% 0!important}
 #atpage #ybg-content .shot.dev img{object-fit:cover!important}
@@ -3527,10 +3531,21 @@ footer.foot .foot-bar a:hover{color:#5b3d22!important}
 #atpage #ybg-content .decisions.dec3>.missed>p{grid-column:2;grid-row:2;align-self:start}
 @media(max-width:900px){#atpage #ybg-content .decisions.dec3{grid-template-columns:1fr}#atpage #ybg-content .decisions.dec3>.missed{display:flex}#atpage #ybg-content .decisions.dec3>.missed .yb-panel{flex-wrap:wrap}}
 #atpage #ybg-content .yb-panel .shot.dev{width:var(--phw)!important}#atpage #ybg-content .decisions.dec3>.pick>.yb-panel{align-self:stretch}#atpage #ybg-content .decisions.dec3>.missed>.yb-panel{align-self:center;width:max-content}#atpage #ybg-content .decisions.dec3>.missed>h3,#atpage #ybg-content .decisions.dec3>.missed>p{align-self:stretch}
-#atpage #ybg-content .shot.dev.band{padding-top:20px;background:var(--sb)!important;background-clip:padding-box!important}
-#atpage #ybg-content .shot.dev.band video{inset:auto;left:0;right:0;bottom:0;top:20px;height:calc(100% - 20px)!important}
-#atpage #ybg-content .shot.dev.band::before{display:block!important;content:"";position:absolute;z-index:2;left:0;right:0;top:20px;height:6px;background:linear-gradient(var(--sb),transparent);pointer-events:none}
+#atpage #ybg-content .shot.dev.band{padding-top:calc(var(--phw)*.105);background:var(--sb)!important;background-clip:padding-box!important}
+#atpage #ybg-content .shot.dev.band video{inset:auto;left:0;right:0;bottom:0;top:calc(var(--phw)*.105);height:calc(100% - var(--phw)*.105)!important}
+#atpage #ybg-content .shot.dev.band::before{display:block!important;content:"";position:absolute;z-index:2;left:0;right:0;top:calc(var(--phw)*.105);height:6px;background:linear-gradient(var(--sb),transparent);pointer-events:none}
 #atpage #ybg-content .shot.dev.band{transition:background-color .25s linear}
+/* larger phones: Events, ticket tear, badges v1 */
+#atpage #ybg-content .yb-big{--phw:clamp(190px,26vw,270px);--ph:var(--phw);--phr:calc(var(--phw)*.152)}
+@media(max-width:700px){#atpage #ybg-content .yb-big{--phw:270px}}
+/* larger phones: decisions cards */
+#atpage #ybg-content .yb-dec{--phw:240px;--ph:var(--phw);--phr:36px}
+#atpage #ybg-content .yb-dec .yb-panel .shot.dev{width:min(var(--phw),100% - 6px)!important}
+/* larger phones: badge cards and missed badges */
+#atpage #ybg-content .decisions.dec3{--phw:240px;--ph:var(--phw);--phr:36px}
+#atpage #ybg-content .decisions.dec3 .yb-panel .shot.dev{width:clamp(190px,100% - 6px,var(--phw))!important}
+#atpage #ybg-content .decisions.dec3>.missed .yb-panel .shot.dev{width:var(--phw)!important}
+@media(min-width:901px){#atpage #ybg-content .decisions.dec3>.missed .yb-panel .shot.dev{width:clamp(190px,22vw,var(--phw))!important}}
 #atpage #ybg-content .decisions>div.pick,#atpage #ybg-content .fx.pick{box-shadow:0 0 0 3px rgba(31,79,216,.75),0 18px 40px -22px rgba(14,27,44,.3)!important}
 #atpage #ybg-content .decisions.dec3>.pick:not(.missed)>.yb-panel{min-height:calc(398px + 1.5rem);align-items:center}
 
@@ -3962,8 +3977,12 @@ window.__about=()=>{location.hash='about';sync()};window.__expl=()=>{location.ha
   });
   if(!reduce){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-      if(e.isIntersecting){if(!v.dataset.userPaused){var r=v.play();if(r&&r.catch)r.catch(function(){})}}else v.pause()})},{threshold:.4});
-    document.querySelectorAll('#atpage .flow-vid').forEach(function(v){io.observe(v)});
+      if(e.isIntersecting&&e.intersectionRatio>=.4){if(!v.dataset.userPaused){var r=v.play();if(r&&r.catch)r.catch(function(){})}}else v.pause()})},{threshold:.4});
+    var steps=[].slice.call(document.querySelectorAll('#atpage .yb-steps .flow-vid')),seen=new Map();
+    var one=new IntersectionObserver(function(es){es.forEach(function(e){seen.set(e.target,e.intersectionRatio)});
+      var best=null,top=.5;steps.forEach(function(v){var r=seen.get(v)||0;if(r>top){top=r;best=v}});
+      steps.forEach(function(v){if(v!==best)v.pause();else if(!v.dataset.userPaused&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}})},{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+    document.querySelectorAll('#atpage .flow-vid').forEach(function(v){(steps.indexOf(v)<0?io:one).observe(v)});
     var pre=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.preload='auto';pre.unobserve(e.target)}})},{rootMargin:'0px 0px 1200px 0px'});
     document.querySelectorAll('#atpage .flow-vid').forEach(function(v){pre.observe(v)});
   }
