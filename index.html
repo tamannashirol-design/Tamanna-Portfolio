@@ -3221,7 +3221,7 @@ body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:no
         <p>Each badge opens into a card with tilt and a foil sweep, collected like a set.</p>
       </div>
       <div class="pick">
-        <div class="yb-panel"><div class="shot dev band" style="--sb:rgb(40,113,82);--ar:876/1714" data-label="Rare badges"><video class="flow-vid" src="badges-rare.mp4" aria-label="Screen recording of a rare and an epic badge card" muted loop playsinline preload="none"></video></div></div>
+        <div class="yb-panel"><div class="shot dev band" style="--sb:rgb(48,123,81);--ar:876/1714" data-label="Rare badges"><video class="flow-vid" src="badges-rare.mp4" aria-label="Screen recording of a rare and an epic badge card" muted loop playsinline preload="none"></video></div></div>
         <h3>Rarity you can feel</h3>
         <p>Rare and epic cards are metallic, with a light that catches as you move.</p>
       </div>
@@ -4412,8 +4412,12 @@ addEventListener('hashchange',render);render();
 (function(){
 function init(){var sh=[].find.call(document.querySelectorAll('#ybg-content .shot.dev.band'),function(e){var v=e.querySelector('video');return v&&/badges-rare/.test(v.getAttribute('src')||'')});
 if(!sh||sh._w)return;sh._w=1;var v=sh.querySelector('video');
-function upd(){var t=v.currentTime,x=(t>=.68&&t<4.15)||(t>=4.98&&t<8.25);sh.style.setProperty('--sb',x?'rgb(31,47,38)':'rgb(40,113,82)')}
-v.addEventListener('timeupdate',upd);v.addEventListener('seeked',upd);v.addEventListener('play',upd);upd()}
+/* the strip copies the video's own top edge on every frame, so it stays in step with the dimming however the video is cut */
+sh.style.transition='none';
+var c=document.createElement('canvas');c.width=c.height=1;var g=c.getContext('2d',{willReadFrequently:true});
+function samp(){if(!v.videoWidth)return;try{g.drawImage(v,0,0,v.videoWidth,4,0,0,1,1);var d=g.getImageData(0,0,1,1).data;sh.style.setProperty('--sb','rgb('+d[0]+','+d[1]+','+d[2]+')')}catch(e){}}
+var run=0;function tick(){samp();if(!v.paused&&!v.ended){if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(tick);else requestAnimationFrame(tick)}else run=0}
+['play','playing','seeked','loadeddata','timeupdate'].forEach(function(n){v.addEventListener(n,function(){samp();if((n==='play'||n==='playing')&&!run){run=1;tick()}})});samp()}
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 window.addEventListener('hashchange',function(){setTimeout(init,300)});
 })();
