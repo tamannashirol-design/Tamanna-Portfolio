@@ -1,0 +1,1 @@
+(function(){const fix=el=>{let n=el.lastChild;while(n&&n.nodeType!==3)n=n.lastChild;if(n&&/\S\s+\S+\s*$/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\s+(\S+)\s*$/,'\u00a0$1')};document.querySelectorAll('p,h2,h3,.lead,.hl,.ab-row span,#intro2 h1').forEach(e=>{if(!(innerWidth<=560&&e.closest('#expl .ax-tile')))fix(e)})})()

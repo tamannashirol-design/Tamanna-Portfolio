@@ -1,0 +1,1 @@
+(function(){document.querySelectorAll('#onv-content .ov-img img').forEach(function(i){var p=i.parentElement,ok=function(){p.classList.add('ok')};if(i.complete&&i.naturalWidth)ok();else i.addEventListener('load',ok)})})()

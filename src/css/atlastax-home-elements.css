@@ -1,0 +1,39 @@
+/* homepage AtlasTax: real software elements (design system tokens) */
+.sw-opt,.sw-est,.sw-btn{font-family:var(--ui);color:#0E1B2C;white-space:nowrap}
+.sw-opt{background:#fff;border:2px solid #0E1B2C;border-radius:16px;padding:14px 18px 14px;min-width:190px;box-shadow:0 18px 36px -12px rgba(14,27,44,.3)}
+.sw-opt .sw-h{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.sw-opt b,.sw-t,.sw-n{font-family:var(--ui);font-weight:600}
+.sw-opt b{font-size:22px;letter-spacing:.01em}
+.sw-opt span{display:block;margin-top:4px;font-size:13px;color:#5B6B58}
+.sw-est{background:#fff;border-radius:20px;padding:20px 24px;min-width:230px;box-shadow:0 18px 36px -12px rgba(14,27,44,.3)}
+.sw-est .sw-t{display:block;font-size:20px}
+.sw-est small{display:block;margin-top:10px;font-size:13px;font-weight:600;color:#5B6B58}
+.sw-est span{display:block;margin-top:12px;font-size:15px}
+.sw-est .sw-n{display:block;margin-top:2px;font-size:38px;line-height:1.1}
+.sw-btn{display:inline-block;background:#1F4FD8;color:#fff;border-radius:14px;padding:15px 44px;font-weight:600;font-size:17px;box-shadow:0 14px 26px -8px rgba(14,27,44,.3)}
+
+/* homepage AtlasTax: smaller so they don't cover the frame */
+.sw-opt{min-width:0;padding:10px 14px;border-radius:13px;border-width:1.5px}
+.sw-opt .sw-h{gap:16px}.sw-opt b{font-size:17px}.sw-opt span{font-size:11px;margin-top:2px}
+.sw-opt svg{width:15px;height:15px}
+.sw-est{min-width:0;padding:13px 16px;border-radius:15px}
+.sw-est .sw-t{font-size:15px}.sw-est small{font-size:10px;margin-top:6px}.sw-est span{font-size:11.5px;margin-top:7px}.sw-est .sw-n{font-size:26px}
+.sw-btn{padding:10px 28px;border-radius:11px;font-size:13.5px}
+
+.sw-doc{font-family:var(--ui);color:#0E1B2C;background:#fff;border:1px solid #cfd8cb;border-radius:15px;padding:12px 14px;width:150px;box-shadow:0 18px 36px -12px rgba(14,27,44,.3);white-space:nowrap}
+.sw-doc img{display:block;width:50px;height:auto}
+.sw-doc b{display:block;margin-top:8px;font-size:14px;font-weight:600}
+.sw-doc small{display:block;font-size:10.5px;color:#5B6B58;margin-top:1px}
+.sw-up{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#E6EDE3;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600}
+
+@media(max-width:1200px){
+ .pop-doc{left:auto!important;top:auto!important;right:2%;bottom:5%}
+ .sw-doc{zoom:.82}
+ .sw-est{zoom:.9}
+}
+
+@media(max-width:700px){
+ .pop-est{left:auto!important;right:3%}
+ .sw-est{zoom:.72}.sw-opt{zoom:.78}.sw-doc{zoom:.68}
+ .pop-doc{right:3%;bottom:4%}
+}

@@ -1,0 +1,8 @@
+/* thin footer */
+footer.foot{padding:18px clamp(24px,7vw,120px);border-top:1px solid rgba(22,24,29,.12)}
+footer.foot .foot-bar{margin:0;padding:0;border:0;font:500 13px var(--ui)}
+footer.foot .fl{display:flex;gap:22px}
+footer.foot .foot-bar a,footer.foot .foot-bar a:first-child{font:600 13px var(--ui);padding:0;border:0;border-radius:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;transform:none}
+#wff{position:absolute;left:0;right:0;bottom:0;padding:34px 0 26px;background:linear-gradient(rgba(20,16,12,0),rgba(20,16,12,.88));z-index:7;display:flex;justify-content:center;gap:20px;font:500 12px var(--ui);color:rgba(244,242,236,.42);pointer-events:none}
+#wff a{pointer-events:auto;color:rgba(244,242,236,.62);text-decoration:none}#wff a:hover{color:#f3d27a}
+@media(max-width:560px){#wff span{display:none}}
