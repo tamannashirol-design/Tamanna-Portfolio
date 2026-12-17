@@ -1,0 +1,8 @@
+/* homepage case study captions: left aligned to the left edge of the cover */
+#wfc:not(.intro):not(.more){align-items:flex-start;text-align:left;padding-left:calc((100% - var(--hw,94vw))/2)}
+#wfc:not(.intro):not(.more) h2{width:var(--hw,94vw)}
+/* fonts: Signika for headlines and titles, Pontano Sans for everything else */
+body h1,body h2,body h3,body h4,body h1 *,body h2 *,body h3 *,body .method-n{font-family:var(--display)!important}
+body .method-item>b,body .tcard>b,body .ab-tab>b,body .stc b,body .rtcap>b,body .rtnotes b,body .mxside b,body .data-n,body .big-stat>b,body .ov-banner>b,body .pitch-n{font-family:var(--display)!important}
+body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:not(#_) .yb-quote p:not(#_),body:not(#_) .q>p:not(#_){font-family:var(--body)!important}
+@media(max-width:560px){body .method-n{font-size:22px!important}}
