@@ -63,6 +63,7 @@ function idleStop(clear){const was=idleOn;idleOn=false;cancelAnimationFrame(idle
 function layout(){const c=cam(i);cur=c;fld.style.transform=T(c);mark(i);fill(i);cap.classList.remove('out','up');cap.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>{const on=()=>cap.classList.add('in');if(b.classList.contains('pre')){const iv=setInterval(()=>{if(!b.classList.contains('pre')){clearInterval(iv);setTimeout(on,200)}},30)}else on()}));upd();if(i===0&&!busy)idleStart();else idleStop(true)}
 function go(n){n=Math.max(0,Math.min(N,n));if(n===i||busy||!(b.classList.contains('wf')&&!b.classList.contains('gal')))return;
  if(rm){i=n;layout();return}
+ fld.style.willChange='transform';
  const vw=innerWidth,vh=innerHeight,from=cur,to=cam(n),isC=n>0&&n<N;
   if(isC&&i>0&&i<N){busy=true;cap.classList.remove('in');cap.classList.add('out');const tt=mainTile[n-1];tt&&tt.classList.add('on');
   const an=fld.animate([{transform:T(from)},{transform:T(to)}],{duration:850,easing:'cubic-bezier(.65,0,.2,1)'});
@@ -71,7 +72,7 @@ function go(n){n=Math.max(0,Math.min(N,n));if(n===i||busy||!(b.classList.contain
   an.onfinish=()=>{cur=to;fld.style.transform=T(to);busy=false;lockUntil=performance.now()+120};return}
  const wasIdle=idleOn,lastIdle=idlePos;idleStop(false);const fromIntro=false;
  busy=true;fld.dataset.wasfoc=fld.classList.contains('foc')?'1':'0';if(fromIntro){cap.classList.add('up')}else{cap.classList.remove('in');cap.classList.add('out')}fld.classList.remove('foc');wash.classList.remove('on');tiles.forEach(t=>t.classList.remove('on','near','hi'));
- const done=()=>{cur=to;fld.style.transform=T(to);busy=false;lockUntil=performance.now()+260;if(n===0)idleStart()};
+ const done=()=>{cur=to;fld.style.transform=T(to);busy=false;lockUntil=performance.now()+260;if(n===0)idleStart();else requestAnimationFrame(()=>{fld.style.willChange='auto'})};
  const showCap=()=>{cap.classList.remove('out');requestAnimationFrame(()=>requestAnimationFrame(()=>cap.classList.add('in')))};
  if(!isC){const w0=[(vw/2-from.tx)/from.s,(vh/2-from.ty)/from.s],w1=[(vw/2-to.tx)/to.s,(vh/2-to.ty)/to.s],sm=so()*1.12,wm=[(w0[0]+w1[0])/2,(w0[1]+w1[1])/2],mid={s:sm,tx:vw/2-wm[0]*sm,ty:vh/2-wm[1]*sm};
   const a=fld.animate([{transform:T(from)},{transform:T(mid),offset:.5},{transform:T(to)}],{duration:1500,easing:'cubic-bezier(.5,0,.25,1)'});
