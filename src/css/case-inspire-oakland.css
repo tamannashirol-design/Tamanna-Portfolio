@@ -161,8 +161,8 @@ body.io #iopage{display:block}body.io{margin:0}body.io header.hero,body.io main,
 #iopage .ioph.first{margin-top:clamp(32px,4vw,56px)}
 #iopage .ioph+.ioph{margin-top:20px}
 #iopage .iosk{align-items:center}
-#iopage .cvg3 img[src="assets/projects/inspire-oakland/io-win2.webp"]{object-position:center top}
-#iopage .ioph img[src="assets/projects/inspire-oakland/io-led1.webp"],#iopage .ioph img[src="assets/projects/inspire-oakland/io-oak1.webp"]{object-position:center 75%}
+#iopage .cvg3 img[src="/assets/projects/inspire-oakland/io-win2.webp"]{object-position:center top}
+#iopage .ioph img[src="/assets/projects/inspire-oakland/io-led1.webp"],#iopage .ioph img[src="/assets/projects/inspire-oakland/io-oak1.webp"]{object-position:center 75%}
 #iopage .ev2.ioit{grid-template-columns:1fr;gap:clamp(32px,4vw,48px)}
 @media(max-width:1100px){#iopage .iopal{grid-template-columns:repeat(6,minmax(0,1fr))}#iopage .iofmt{grid-template-columns:1fr}#iopage .iofmt figure:first-child{max-width:380px}}
 @media(max-width:560px){#iopage .iopal{grid-template-columns:repeat(4,minmax(0,1fr))}#iopage .iopal span{font-size:.7rem}#iopage .ioph{grid-template-columns:1fr}#iopage .ioph+.ioph{margin-top:16px}}

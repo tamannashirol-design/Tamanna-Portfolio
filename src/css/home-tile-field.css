@@ -17,7 +17,7 @@ body.wf #wf{display:block;position:fixed;inset:0;z-index:5;background:#14100c;ov
 
 #wf #fld{z-index:1}
 #wf .t img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;pointer-events:none}
-#wf .t.main img[src="assets/home/cover-ybg.webp"]{object-position:50% 20%}
+#wf .t.main img[src="/assets/home/cover-ybg.webp"]{object-position:50% 20%}
 #wf .t.x{display:flex;flex-direction:column;justify-content:flex-end;padding:24px;gap:6px}
 #wf .t .lb{position:absolute;left:0;right:0;bottom:0;padding:46px 18px 15px;background:linear-gradient(transparent,rgba(14,10,7,.82));font:600 20px/1.1 var(--ui);letter-spacing:0;color:#f3d27a;pointer-events:none}
 #fld.foc .t .lb{opacity:0}
