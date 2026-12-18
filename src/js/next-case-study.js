@@ -4,7 +4,7 @@ var box=document.getElementById('nextcs');if(!box)return;var a=box.querySelector
 function get(){try{return sessionStorage.getItem('csOrigin')}catch(e){return null}}
 function set(v){try{sessionStorage.setItem('csOrigin',v)}catch(e){}}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#expl'))set('ex');else if(t.closest('#work,#wf'))set('work')},true);
-function render(){var cur=location.hash,o=get();if(ALL.indexOf(cur)<0)return;
+function render(){var cur=__rt(),o=get();if(ALL.indexOf(cur)<0)return;
  var list=(o==='work'&&WORK.indexOf(cur)>-1)?WORK:(o==='ex'?ALL:(WORK.indexOf(cur)>-1?WORK:ALL));
  var nx=list[(list.indexOf(cur)+1)%list.length],c=document.querySelector('#expl .ex-card[data-href="'+nx+'"]'),CS={'#ybg':'Yerba Buena Gardens','#portfolio':'Active Portfolio Management','#atlastax':'AtlasTax','#onvero':'Onvero'};
  if(!c&&!CS[nx])return;

@@ -77,3 +77,12 @@ Case studies and their files:
 - The site is one page that switches views by the part after `#` in the link (`#atlastax`, `#about`, ...). The list of those names lives in `js/router.js`. A brand new case study needs an entry there and in `js/next-case-study.js`.
 - `assets/_unused-check/` holds files that no page references. Look through it, delete what you don't want, and nothing on the site will change.
 - Test locally before pushing: run `python3 -m http.server 8000` in this folder and open http://localhost:8000
+
+## Clean links (tamannashirol.com/atlastax/)
+
+Every page also has its own folder (`about/`, `atlastax/`, `onvero/`, ...) so links look clean and LinkedIn/Google can show a title and picture per page. **These folders are made by `build.py`, never edit them.**
+
+- To change a page's browser-tab title, description or link-card picture, edit the `PAGES` list near the top of `build.py`, then run `python3 build.py`.
+- Link-card pictures live in `assets/og/` (1200x630 jpg). Pages without one use `og.jpg`.
+- Old links like `tamannashirol.com/#atlastax` still work and turn into `/atlastax/`.
+- To add a new case study page, add its name to `PAGES` in `build.py` and to the `R` list in `src/js/clean-urls.js`.

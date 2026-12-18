@@ -28,9 +28,9 @@ setTimeout(prepCv,700);
 for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
  const mk=cells.findIndex(a=>a[0]===c&&a[1]===r);let el;
  if(mk>=0&&M[mk]){const m=M[mk];el=document.createElement('div');el.className='t main';
-  el.innerHTML='<img src="'+(m.img?esc(m.img):'assets/home-tiles/ml.webp')+'" alt="'+esc(NM[mk]||m.alt)+'" decoding="async">';
+  el.innerHTML='<img src="'+(m.img?esc(m.img):'/assets/home-tiles/ml.webp')+'" alt="'+esc(NM[mk]||m.alt)+'" decoding="async">';
   mainTile[mk]=el}
- else{const f=(c>=1&&c<=7)?ORIG[(c-1)+','+r]:sideArt(c,r);el=document.createElement('div');el.className='t';el.innerHTML='<img src="assets/home-tiles/'+f+'.webp" alt="" loading="lazy" decoding="async">';el.dataset.fill='1'}
+ else{const f=(c>=1&&c<=7)?ORIG[(c-1)+','+r]:sideArt(c,r);el=document.createElement('div');el.className='t';el.innerHTML='<img src="/assets/home-tiles/'+f+'.webp" alt="" loading="lazy" decoding="async">';el.dataset.fill='1'}
  const p=ctr(c,r),bi=cells.findIndex((a,j)=>a[1]===r&&M[j]);if(mk>=0&&M[mk])p[0]=mx[mk];else if(bi>=0)p[0]+=mx[bi]-ctr(cells[bi][0],r)[0]+(c<cells[bi][0]?-1:1)*(WM[bi]-TW)/2;el._p=p;const w=mk>=0&&M[mk]?WM[mk]:TW,h=mk>=0&&M[mk]?HM:TH;el._w=w;el._h=h;el.style.left=(p[0]-w/2)+'px';el.style.top=(p[1]-h/2)+'px';if(mk>=0&&M[mk]){el.style.width=w+'px';el.style.height=h+'px'}fld.appendChild(el);tiles.push(el)}
 for(let k=0;k<N+1;k++){const d=document.createElement('button');d.type='button';d.setAttribute('aria-label',k===0?'Intro':k===5?'More projects':'Project '+k);d.addEventListener('click',()=>go(k));dots.appendChild(d)}
   let i=(performance.getEntriesByType('navigation')[0]||{}).type==='reload'?0:Math.min(N,Math.max(0,+(sessionStorage.getItem('wfi')||0))),cur={tx:0,ty:0,s:1},busy=false,lockUntil=0;
@@ -48,7 +48,7 @@ function fill(k){const c=cam(k);cap.className=k===0?'intro':k===N?'more':'';
 function upd(){[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));nxt.style.visibility=i===N?'hidden':'visible';try{sessionStorage.setItem('wfi',i)}catch(e){}}
 /* coming back from a case study: land on that project's slide, not the headline */
 window.__wfTo=function(h){const k=M.findIndex(m=>m.href===h);if(k<0||busy)return;i=k+1;layout()};
-addEventListener('hashchange',function(e){try{const o=new URL(e.oldURL).hash;if(!location.hash&&o)setTimeout(function(){window.__wfTo(o)},0)}catch(x){}});
+addEventListener('hashchange',function(e){try{const o=new URL(e.oldURL).hash;if(!__rt()&&o)setTimeout(function(){window.__wfTo(o)},0)}catch(x){}});
 function mark(k){fld.classList.toggle('foc',k>0&&k<N);wash.classList.toggle('on',k>0&&k<N);tiles.forEach(t=>t.classList.remove('on','near','hi'));if(k>0&&k<N&&mainTile[k-1])mainTile[k-1].classList.add('on')}
 const sstep=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},BASE=tiles.map(t=>t.classList.contains('main')?.3:.09);
 let idleOn=false,idleRaf=0,idlePos=null,idleT0=0;
@@ -137,7 +137,7 @@ wf.addEventListener('touchend',e=>{if(ty0===null)return;const dy=ty0-e.changedTo
 addEventListener('keydown',e=>{if(!(b.classList.contains('wf')&&!b.classList.contains('gal')))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});
 nxt.addEventListener('click',()=>go(i+1));
 fld.addEventListener('click',e=>{const t=e.target.closest('.t');if(!t||busy)return;const k=mainTile.indexOf(t);
- if(k>=0){if(i===k+1&&M[k].href)location.hash=M[k].href;else go(k+1)}});
+ if(k>=0){if(i===k+1&&M[k].href)__goto(M[k].href);else go(k+1)}});
 addEventListener('resize',()=>{if((innerWidth<=560)!==P){location.reload();return}if((b.classList.contains('wf')&&!b.classList.contains('gal'))&&!busy)layout()});
 let lk=b.className.replace(/\b(pre|lgh)\b/g,'').replace(/\s+/g,' ').trim();new MutationObserver(()=>{const k=b.className.replace(/\b(pre|lgh)\b/g,'').replace(/\s+/g,' ').trim();if(k===lk)return;lk=k;if((b.classList.contains('wf')&&!b.classList.contains('gal'))&&!busy)layout()}).observe(b,{attributes:true,attributeFilter:['class']});
 document.getElementById('nwork').addEventListener('click',()=>{setTimeout(()=>{if((b.classList.contains('wf')&&!b.classList.contains('gal')))go(1)},40)});

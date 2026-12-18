@@ -17,7 +17,7 @@ document.querySelectorAll('[data-c]').forEach(el=>{const t=+el.dataset.c,d=+el.d
 // chip
 const chip=document.getElementById('chip');
 addEventListener('pointermove',e=>{chip.style.left=e.clientX+'px';chip.style.top=e.clientY+'px'});
-document.querySelectorAll('.stage,.ex-card').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();if(s.dataset.ext)window.open(s.dataset.ext,'_blank','noopener');else if(s.dataset.href)location.hash=s.dataset.href}));
+document.querySelectorAll('.stage,.ex-card').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();if(s.dataset.ext)window.open(s.dataset.ext,'_blank','noopener');else if(s.dataset.href)__goto(s.dataset.href)}));
 addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('.stage,.ex-card,[data-chip]');if(t&&!document.body.classList.contains('gal')){chip.textContent=t.dataset.chip||'view case study';chip.classList.add('on')}else chip.classList.remove('on')});
 document.addEventListener('mouseleave',()=>chip.classList.remove('on'));
 // tuck pop-outs behind the screen until hover
