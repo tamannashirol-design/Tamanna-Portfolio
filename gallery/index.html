@@ -2080,6 +2080,17 @@ body.yb #at-content{display:none}
 #atpage #ybg-content .fx-split figcaption{text-align:center!important;display:block}
 #atpage #ybg-content .fx-split figure>.shot[style*="max-width:260px"]{border-radius:var(--phr)}
 #atpage #ybg-content .fx-split figure>.shot[style*="max-width:260px"]{max-width:var(--ph)!important}
+/* Built for outdoors callout (Decisions) */
+#atpage .yb-thumb{display:grid;grid-template-columns:246px minmax(0,34rem);justify-content:center;align-items:center;gap:2rem 4rem;margin-top:3.5rem;padding-top:2.2rem;border-top:1px solid var(--ink)}
+#atpage .yb-thumb .yb-panel{min-height:0;width:100%}
+#atpage .yb-thumb .yb-panel .shot.dev{width:240px!important;max-width:240px!important}
+#atpage .yb-thumb-text b{display:block;font-size:1.5rem;font-weight:600;line-height:1.2;margin:.35rem 0 .8rem}
+#atpage .yb-thumb-text p{font-size:.98rem;color:var(--mid);line-height:1.6;margin:0}
+#atpage .yb-nums{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem;margin-top:1.4rem}
+#atpage .yb-num strong{display:block;font-size:2rem;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
+#atpage .yb-num span{display:block;font-size:.85rem;color:var(--mid);margin-top:.3rem}
+#atpage .yb-thumb-text p.yb-thumb-note{font-size:.8rem;margin-top:1rem}
+@media(max-width:760px){#atpage .yb-thumb{grid-template-columns:1fr;gap:1.5rem;margin-top:2.5rem}#atpage .yb-thumb .yb-panel{margin:0 auto}}
 /* ---- landing: tile field ---- */
 #wf{display:none}
 html:has(body.wf){overflow:hidden}
@@ -3274,6 +3285,19 @@ body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:no
       <div class="tcard"><em class="yb-k k-cut">What I cut</em><div class="yb-panel"><div class="shot dev" style="--ar:876/1714" data-label="Map screen"><video class="flow-vid" src="/assets/projects/yerba-buena-gardens/decision-map.mp4" aria-label="Screen recording of the map I designed, with filters and a route being located" muted loop playsinline preload="none"></video></div></div><b>Map replaced with &ldquo;Open in Maps&rdquo;.</b><span>I designed a full map first. A good one takes a bigger team, so the app opens Apple Maps or Google Maps instead.</span></div>
       <div class="tcard"><em class="yb-k k-borrow">What I borrowed</em><div class="yb-panel"><div class="shot dev" style="--ar:876/1714" data-label="Feed screen"><video class="flow-vid" src="/assets/projects/yerba-buena-gardens/decision-feed.mp4" aria-label="Screen recording of the Explore video feed and the Get featured flow" muted loop playsinline preload="none"></video></div></div><b>Feed restyled only.</b><span>It&rsquo;s designed to work like the short-video feeds people already know, so there was nothing to reinvent. The effort went into Events and Badges.</span></div>
       <div class="tcard"><em class="yb-k k-later">What I left for later</em><div class="yb-panel"><div class="shot dev" style="--ar:876/1714" data-label="Payment screen"><video class="flow-vid" src="/assets/projects/yerba-buena-gardens/decision-pay.mp4" aria-label="Screen recording of the payment flow in test mode" muted loop playsinline preload="none"></video></div></div><b>Payments stop at test mode.</b><span>I built Stripe payments in Cursor and got them working with test keys. The app isn&rsquo;t launched, so I didn&rsquo;t connect real payments.</span></div>
+    </div>
+    <div class="yb-thumb yb-dec">
+      <div class="yb-panel"><div class="shot dev" style="--ar:876/1716" data-label="Thumb zone screen"><video class="flow-vid" src="/assets/projects/yerba-buena-gardens/decision-thumb.mp4" aria-label="Screen recording of the RSVP flow with thumb-reach zones marked easy, reach and stretch, and the RSVP button measured at 168 by 52 pixels" muted loop playsinline preload="none"></video></div></div>
+      <div class="yb-thumb-text">
+        <em class="yb-k k-borrow">Built for outdoors</em>
+        <b>Designed for one hand and for sun.</b>
+        <p>People would use this in a park, in daylight, often holding something. So the RSVP button sits where a thumb rests, because big targets close to the thumb are faster to hit.</p>
+        <div class="yb-nums">
+          <div class="yb-num"><strong>168 &times; 52</strong><span>RSVP button, in px</span></div>
+          <div class="yb-num"><strong>44 &times; 44</strong><span>smallest control on that path, in px</span></div>
+        </div>
+        <p class="yb-thumb-note">Measured in the built app.</p>
+      </div>
     </div>
   </div>
 </section>
