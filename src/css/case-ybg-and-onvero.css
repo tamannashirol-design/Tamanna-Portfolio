@@ -229,14 +229,7 @@ body.yb #at-content{display:none}
 #atpage #ybg-content .fx-split figcaption{text-align:center!important;display:block}
 #atpage #ybg-content .fx-split figure>.shot[style*="max-width:260px"]{border-radius:var(--phr)}
 #atpage #ybg-content .fx-split figure>.shot[style*="max-width:260px"]{max-width:var(--ph)!important}
-/* Built for outdoors callout (Decisions) */
-#atpage .yb-thumb{display:grid;grid-template-columns:246px minmax(0,34rem);justify-content:center;align-items:center;gap:2rem 4rem;margin-top:3.5rem;padding-top:2.2rem;border-top:1px solid var(--ink)}
-#atpage .yb-thumb .yb-panel{min-height:0;width:100%}
-#atpage .yb-thumb .yb-panel .shot.dev{width:240px!important;max-width:240px!important}
-#atpage .yb-thumb-text b{display:block;font-size:1.5rem;font-weight:600;line-height:1.2;margin:.35rem 0 .8rem}
-#atpage .yb-thumb-text p{font-size:.98rem;color:var(--mid);line-height:1.6;margin:0}
-#atpage .yb-nums{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem;margin-top:1.4rem}
-#atpage .yb-num strong{display:block;font-size:2rem;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
-#atpage .yb-num span{display:block;font-size:.85rem;color:var(--mid);margin-top:.3rem}
-#atpage .yb-thumb-text p.yb-thumb-note{font-size:.8rem;margin-top:1rem}
-@media(max-width:760px){#atpage .yb-thumb{grid-template-columns:1fr;gap:1.5rem;margin-top:2.5rem}#atpage .yb-thumb .yb-panel{margin:0 auto}}
+/* Built for outdoors: the two numbers (on the dark band) */
+#atpage .yb-nums{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem;margin-top:1.6rem}
+#atpage .yb-num strong{display:block;font-size:2rem;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:#fff}
+#atpage .yb-num span{display:block;font-size:.85rem;color:rgba(255,255,255,.72);margin-top:.3rem}
