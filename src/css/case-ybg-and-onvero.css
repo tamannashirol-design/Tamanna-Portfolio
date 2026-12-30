@@ -229,3 +229,7 @@ body.yb #at-content{display:none}
 #atpage #ybg-content .fx-split figcaption{text-align:center!important;display:block}
 #atpage #ybg-content .fx-split figure>.shot[style*="max-width:260px"]{border-radius:var(--phr)}
 #atpage #ybg-content .fx-split figure>.shot[style*="max-width:260px"]{max-width:var(--ph)!important}
+/* Built for outdoors: the two numbers (on the dark band) */
+#atpage .yb-nums{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem;margin-top:1.6rem}
+#atpage .yb-num strong{display:block;font-size:2rem;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:#fff}
+#atpage .yb-num span{display:block;font-size:.85rem;color:rgba(255,255,255,.72);margin-top:.3rem}

@@ -2080,6 +2080,10 @@ body.yb #at-content{display:none}
 #atpage #ybg-content .fx-split figcaption{text-align:center!important;display:block}
 #atpage #ybg-content .fx-split figure>.shot[style*="max-width:260px"]{border-radius:var(--phr)}
 #atpage #ybg-content .fx-split figure>.shot[style*="max-width:260px"]{max-width:var(--ph)!important}
+/* Built for outdoors: the two numbers (on the dark band) */
+#atpage .yb-nums{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem;margin-top:1.6rem}
+#atpage .yb-num strong{display:block;font-size:2rem;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:#fff}
+#atpage .yb-num span{display:block;font-size:.85rem;color:rgba(255,255,255,.72);margin-top:.3rem}
 /* ---- landing: tile field ---- */
 #wf{display:none}
 html:has(body.wf){overflow:hidden}
@@ -3278,6 +3282,19 @@ body .ab-main>p,body .yb-quote p,body .q>p,body .sq>p,body .pitch-n span,body:no
   </div>
 </section>
 
+<div class="sec-dark flow-dark yb-big">
+  <div class="wrap">
+    <div class="flow">
+      <div class="flow-row yb-tear">
+        <div class="shot dev band" style="--sb:rgb(50,123,85);--ar:876/1716" data-label="Thumb zone clip"><video class="flow-vid" src="/assets/projects/yerba-buena-gardens/decision-thumb.mp4" aria-label="Screen recording of the RSVP flow with thumb-reach zones marked easy, reach and stretch, and the RSVP button measured at 168 by 52 pixels" muted loop playsinline preload="none"></video></div>
+        <div><span class="lbl lbl-dark">Built for outdoors</span><h3>Designed for one hand and for sun.</h3><p>People would use this in a park, in daylight, often holding something. So the RSVP button sits where a thumb rests, because big targets close to the thumb are faster to hit. Measured in the built app.</p>
+          <div class="yb-nums"><div class="yb-num"><strong>168 &times; 52</strong><span>RSVP button, in px</span></div><div class="yb-num"><strong>44 &times; 44</strong><span>smallest control on that path, in px</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Built with AI -->
 <div class="sec-tinted">
   <div class="wrap">
@@ -4444,8 +4461,8 @@ addEventListener('hashchange',render);render();
 </script>
 <script>
 (function(){
-function init(){var sh=[].find.call(document.querySelectorAll('#ybg-content .shot.dev.band'),function(e){var v=e.querySelector('video');return v&&/badges-rare/.test(v.getAttribute('src')||'')});
-if(!sh||sh._w)return;sh._w=1;var v=sh.querySelector('video');
+function init(){[].filter.call(document.querySelectorAll('#ybg-content .shot.dev.band'),function(e){var v=e.querySelector('video');return v&&/badges-rare|decision-thumb/.test(v.getAttribute('src')||'')}).forEach(setup)}
+function setup(sh){if(sh._w)return;sh._w=1;var v=sh.querySelector('video');
 /* the strip copies the video's own top edge on every frame, so it stays in step with the dimming however the video is cut */
 sh.style.transition='none';
 var c=document.createElement('canvas');c.width=c.height=1;var g=c.getContext('2d',{willReadFrequently:true});
